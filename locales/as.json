@@ -1,0 +1,8 @@
+{
+  "meta": { "lang": "as", "name": "Assamese", "nativeName": "অসমীয়া", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "সৰ্বভাৰতীয় ভ্ৰমণ মঞ্চ" },
+  "nav": { "home": "গৃহপৃষ্ঠা", "destinations": "গন্তব্য", "packages": "পেকেজ", "experiences": "অভিজ্ঞতা", "about": "আমাৰ বিষয়ে", "contact": "যোগাযোগ", "saved": "সংৰক্ষিত ভ্ৰমণ", "myBookings": "মোৰ বুকিং", "dashboard": "ডেশ্বব'ৰ্ড", "login": "লগ ইন", "register": "পঞ্জীয়ন", "language": "ভাষা", "selectLanguage": "ভাষা বাচনি কৰক" },
+  "common": { "viewAll": "সকলো চাওক", "explore": "অন্বেষণ কৰক", "viewDetails": "বিৱৰণ", "bookNow": "বুক কৰক", "perPerson": "জনপ্ৰতি", "days": "দিন", "nights": "ৰাতি", "travelers": "ভ্ৰমণকাৰী" },
+  "hero": { "eyebrow": "২৮ খন ৰাজ্য · ৮ টা কেন্দ্ৰীয় শাসিত অঞ্চল · ২২ টা ভাষা", "title": "বিশ্বক আৱিষ্কাৰ কৰক। সাধাৰণৰ ঊৰ্ধ্বত ভ্ৰমণ কৰক।", "subtitle": "কাজিৰঙা ও শ্বিলঙৰ পৰা কাশ্মীৰ ও কেৰালালৈ — স্বচ্ছ INR মূল্যত ভাৰত ভ্ৰমণ।", "searchBtn": "সন্ধান কৰক" },
+  "regions": { "sectionTitle": "ভাৰতৰ প্ৰতিটো অঞ্চল ভ্ৰমণ কৰক", "northeast": "উত্তৰ-পূব ভাৰত", "east": "পূব ভাৰত", "north": "উত্তৰ ভাৰত", "south": "দক্ষিণ ভাৰত", "west": "পশ্চিম ভাৰত", "central": "মধ্য ভাৰত", "ut": "কেন্দ্ৰীয় শাসিত অঞ্চল" }
+}

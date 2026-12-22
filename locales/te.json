@@ -1,0 +1,14 @@
+{
+  "meta": { "lang": "te", "name": "Telugu", "nativeName": "తెలుగు", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "అఖిల భారత ప్రయాణ వేదిక" },
+  "nav": { "home": "హోమ్", "destinations": "గమ్యస్థానాలు", "packages": "ప్యాకేజీలు", "experiences": "అనుభవాలు", "about": "మా గురించి", "contact": "సంప్రదించండి", "saved": "సేవ్ చేసిన ట్రిప్పులు", "myBookings": "నా బుకింగ్‌లు", "dashboard": "డ్యాష్‌బోర్డ్", "admin": "అడ్మిన్", "login": "లాగిన్", "register": "నమోదు", "logout": "లాగ్ అవుట్", "language": "భాష", "searchLanguage": "22 భారతీయ భాషలను శోధించండి...", "selectLanguage": "మీ భాషను ఎంచుకోండి" },
+  "common": { "viewAll": "అన్నీ చూడండి", "explore": "అన్వేషించండి", "viewDetails": "వివరాలు చూడండి", "bookNow": "బుక్ చేయండి", "continue": "కొనసాగండి", "back": "వెనుకకు", "cancel": "రద్దు చేయండి", "confirm": "నిర్ధారించండి", "submit": "సమర్పించండి", "save": "సేవ్ చేయండి", "saved": "సేవ్ చేయబడింది", "clearFilters": "ఫిల్టర్‌లను క్లియర్ చేయండి", "perPerson": "ఒకరికి", "startingFrom": "ప్రారంభ ధర", "days": "రోజులు", "nights": "రాత్రులు", "adults": "పెద్దలు", "children": "పిల్లలు", "travelers": "ప్రయాణికులు", "region": "ప్రాంతం", "state": "రాష్ట్రం / UT", "budget": "బడ్జెట్ (INR)" },
+  "hero": { "eyebrow": "28 రాష్ట్రాలు · 8 కేంద్రపాలిత ప్రాంతాలు · 22 భాషలు", "title": "ప్రపంచాన్ని కనుగొనండి. సాధారణాన్ని దాటి ప్రయాణించండి.", "subtitle": "హిమాలయ శిఖరాల నుండి కేరళ బ్యాక్‌వాటర్స్ వరకు — పారదర్శక INR ధరలతో భారతదేశ అందాలను అనుభవించండి.", "searchPlaceholder": "కాశ్మీర్, తిరుపతి, జైపూర్, కేరళ...", "dateLabel": "బయలుదేరే తేదీ", "travelersLabel": "ప్రయాణికులు", "searchBtn": "ట్రిప్పులు శోధించండి" },
+  "regions": { "sectionTitle": "భారతదేశ ప్రతి ప్రాంతాన్ని అన్వేషించండి", "north": "ఉత్తర భారతదేశం", "south": "దక్షిణ భారతదేశం", "east": "తూర్పు భారతదేశం", "west": "పశ్చిమ భారతదేశం", "central": "మధ్య భారతదేశం", "northeast": "ఈశాన్య భారతదేశం", "ut": "కేంద్రపాలిత ప్రాంతాలు" },
+  "home": { "popularTitle": "ప్రసిద్ధ గమ్యస్థానాలు", "featuredTitle": "ప్రత్యేక ప్రయాణ ప్యాకేజీలు", "trendingTitle": "భారతదేశంలో ట్రెండింగ్", "whyTitle": "BharatVoyage ఎందుకు?" },
+  "booking": { "travelerTitle": "ప్రయాణికుల వివరాలు", "checkoutTitle": "ధర వివరాలు & చెక్అవుట్", "finalTotal": "అంచనా మొత్తం", "confirmationTitle": "రిజర్వేషన్ అభ్యర్థన సమర్పించబడింది" },
+  "voucher": { "title": "డిజిటల్ ప్రయాణ వౌచర్" },
+  "dashboard": { "title": "కస్టమర్ డ్యాష్‌బోర్డ్", "upcomingTrips": "రాబోయే ట్రిప్పులు", "savedTrips": "సేవ్ చేసిన ట్రిప్పులు" },
+  "cancellation": { "title": "రద్దు అభ్యర్థన" },
+  "footer": { "destinations": "ప్రాంతాలు", "company": "సంస్థ", "support": "సహాయం", "terms": "నిబంధనలు", "privacy": "గోప్యతా విధానం", "cancellation": "రద్దు విధానం" }
+}

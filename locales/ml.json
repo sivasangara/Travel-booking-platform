@@ -1,0 +1,13 @@
+{
+  "meta": { "lang": "ml", "name": "Malayalam", "nativeName": "മലയാളം", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "അഖിലേന്ത്യാ യാത്രാ വേദി" },
+  "nav": { "home": "ഹോം", "destinations": "സ്ഥലങ്ങൾ", "packages": "പാക്കേജുകൾ", "experiences": "അനുഭവങ്ങൾ", "about": "ഞങ്ങളെക്കുറിച്ച്", "contact": "ബന്ധപ്പെടുക", "saved": "സൂക്ഷിച്ച യാത്രകൾ", "myBookings": "എന്റെ ബുക്കിംഗുകൾ", "dashboard": "ഡാഷ്ബോർഡ്", "admin": "അഡ്മിൻ", "login": "ലോഗിൻ", "register": "രജിസ്റ്റർ", "logout": "ലോഗൗട്ട്", "language": "ഭാഷ", "searchLanguage": "22 ഇന്ത്യൻ ഭാഷകൾ തിരയുക...", "selectLanguage": "ഭാഷ തിരഞ്ഞെടുക്കുക" },
+  "common": { "viewAll": "എല്ലാം കാണുക", "explore": "കണ്ടെത്തുക", "viewDetails": "വിശദാംശങ്ങൾ", "bookNow": "ബുക്ക് ചെയ്യുക", "continue": "തുടരുക", "back": "തിരികെ", "cancel": "റദ്ദാക്കുക", "confirm": "സ്ഥിരീകരിക്കുക", "submit": "സമർപ്പിക്കുക", "save": "സേവ്", "clearFilters": "ഫിൽട്ടർ നീക്കുക", "perPerson": "ഒരാൾക്ക്", "startingFrom": "തുടക്ക വില", "days": "ദിവസങ്ങൾ", "nights": "രാത്രികൾ", "adults": "മുതിർന്നവർ", "children": "കുട്ടികൾ", "travelers": "യാത്രക്കാർ", "region": "മേഖല", "state": "സംസ്ഥാനം / UT", "budget": "ബജറ്റ് (INR)" },
+  "hero": { "eyebrow": "28 സംസ്ഥാനങ്ങൾ · 8 കേന്ദ്രഭരണ പ്രദേശങ്ങൾ · 22 ഭാഷകൾ", "title": "ലോകത്തെ കണ്ടെത്തൂ. സാധാരണത്തിനപ്പുറം യാത്ര ചെയ്യൂ.", "subtitle": "ഹിമാലയം മുതൽ ആലപ്പുഴ കായലുകൾ വരെ — സുതാര്യമായ INR നിരക്കോടെ ഇന്ത്യയെ അറിയൂ.", "searchPlaceholder": "മൂന്നാർ, ആലപ്പുഴ, കശ്മീർ, ലഡാക്ക്...", "dateLabel": "യാത്രാ തീയതി", "travelersLabel": "യാത്രക്കാർ", "searchBtn": "തിരയുക" },
+  "regions": { "sectionTitle": "ഇന്ത്യയിലെ എല്ലാ മേഖലകളും പര്യവേക്ഷണം ചെയ്യൂ", "north": "വടക്കേ ഇന്ത്യ", "south": "തെക്കേ ഇന്ത്യ", "east": "കിഴക്കേ ഇന്ത്യ", "west": "പടിഞ്ഞാറൻ ഇന്ത്യ", "central": "മധ്യ ഇന്ത്യ", "northeast": "വടക്കുകിഴക്കൻ ഇന്ത്യ", "ut": "കേന്ദ്രഭരണ പ്രദേശങ്ങൾ" },
+  "home": { "popularTitle": "പ്രശസ്ത സ്ഥലങ്ങൾ", "featuredTitle": "തിരഞ്ഞെടുത്ത പാക്കേജുകൾ" },
+  "booking": { "travelerTitle": "യാത്രക്കാരുടെ വിവരങ്ങൾ", "checkoutTitle": "വില വിവരവും ചെക്കൗട്ടും" },
+  "voucher": { "title": "ഡിജിറ്റൽ യാത്രാ വൗച്ചർ" },
+  "dashboard": { "title": "കസ്റ്റമർ ഡാഷ്ബോർഡ്" },
+  "cancellation": { "title": "റദ്ദാക്കൽ അഭ്യർത്ഥന" }
+}

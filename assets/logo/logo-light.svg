@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" fill="none" role="img" aria-label="BharatVoyage Logo">
+  <defs>
+    <linearGradient id="bvGradLight" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0EDFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="40" height="40" rx="10" fill="url(#bvGradLight)"/>
+  <path d="M22 9L26.2 18.2L35.5 22L26.2 25.8L22 35L17.8 25.8L8.5 22L17.8 18.2L22 9Z" fill="#253D91"/>
+  <circle cx="22" cy="22" r="3.4" fill="#6552CF"/>
+  <path d="M13 31C16.5 28.5 27.5 28.5 31 31" stroke="#6552CF" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="54" y="26" font-family="Poppins, sans-serif" font-size="19" font-weight="700" fill="#FFFFFF" letter-spacing="-0.3">Bharat<tspan fill="#C4B9FF">Voyage</tspan></text>
+  <text x="54" y="37" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#CBD3E8" letter-spacing="1.6">PAN-INDIA TRAVEL</text>
+</svg>

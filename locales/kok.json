@@ -1,0 +1,7 @@
+{
+  "meta": { "lang": "kok", "name": "Konkani", "nativeName": "कोंकणी", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "अखिल भारतीय भोंवडी मंच" },
+  "nav": { "home": "मुखेलपान", "destinations": "थळां", "packages": "पॅकेजी", "experiences": "अणभव", "about": "आमचे विशीं", "contact": "संपर्क", "saved": "सांबाळ्ळ्यो भोंवड्यो", "myBookings": "म्हजे बुकींग", "dashboard": "डॅशबोर्ड", "login": "लॉग इन", "register": "नोंदणी", "language": "भास", "selectLanguage": "भास निवडात" },
+  "common": { "viewAll": "सगळे पळयात", "explore": "सोदात", "viewDetails": "तपशील", "bookNow": "बुक करात", "perPerson": "दर मनशाक", "days": "दीस", "nights": "राती" },
+  "hero": { "eyebrow": "28 राज्यां · 8 केंद्रशासित प्रदेश · 22 भासो", "title": "संवसार सोदात. सादारण परस व्हड भोंवडी करात.", "subtitle": "गोंया सावन काश्मीरा मेरेन पारदर्शक INR दरांनी भारताची भोंवडी.", "searchBtn": "सोदात" }
+}

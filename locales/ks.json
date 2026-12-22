@@ -1,0 +1,8 @@
+{
+  "meta": { "lang": "ks", "name": "Kashmiri", "nativeName": "کٲشُر", "dir": "rtl" },
+  "brand": { "name": "BharatVoyage", "tagline": "آل انڈیا ٹریول پلیٹ فارم" },
+  "nav": { "home": "گَر", "destinations": "مَقام", "packages": "پیکیج", "experiences": "تَجربہٕ", "about": "اَسہِ مُتعلق", "contact": "رابتہٕ", "saved": "مَحفوظ سَفر", "myBookings": "میٲنؠ بُکِنگ", "dashboard": "ڈیش بورڈ", "login": "لاگ اِن", "register": "رجسٹر", "language": "زَبان", "selectLanguage": "زَبان ژٲرِو" },
+  "common": { "viewAll": "سٲری وُچھِو", "explore": "تَلاش کٔرِو", "viewDetails": "تَفصیل", "bookNow": "بُک کٔرِو", "perPerson": "فی نَفر", "days": "دۄہ", "nights": "راتھ", "travelers": "مُسافر" },
+  "hero": { "eyebrow": "28 ریاستہٕ · 8 یو ٹیز · 22 زبانہٕ", "title": "دُنیاہ وُچھِو۔ خاص سَفر کٔرِو۔", "subtitle": "کٔشیٖر پؠٹھٕ کیرَلا تام — صاف INR قیمَتھ سۭتؠ ہندُستانُک سَفر۔", "searchBtn": "تَلاش کٔرِو" },
+  "regions": { "sectionTitle": "ہندُستانُک ہر عِلاقہٕ وُچھِو", "north": "شُمالی ہندُستان", "south": "جَنوبی ہندُستان", "east": "مَشرِقی ہندُستان", "west": "مَغرِبی ہندُستان", "central": "وَسَطی ہندُستان", "northeast": "شُمال مَشرِقی ہندُستان", "ut": "یو ٹیز" }
+}

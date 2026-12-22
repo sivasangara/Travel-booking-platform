@@ -1,0 +1,13 @@
+{
+  "meta": { "lang": "bn", "name": "Bengali", "nativeName": "বাংলা", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "সর্বভারতীয় ভ্রমণ প্ল্যাটফর্ম" },
+  "nav": { "home": "হোম", "destinations": "গন্তব্য", "packages": "প্যাকেজ", "experiences": "অভিজ্ঞতা", "about": "আমাদের সম্পর্কে", "contact": "যোগাযোগ", "saved": "সংরক্ষিত ভ্রমণ", "myBookings": "আমার বুকিং", "dashboard": "ড্যাশবোর্ড", "admin": "অ্যাডমিন", "login": "লগ ইন", "register": "নিবন্ধন", "logout": "লগ আউট", "language": "ভাষা", "searchLanguage": "২২টি ভারতীয় ভাষা খুঁজুন...", "selectLanguage": "আপনার ভাষা নির্বাচন করুন" },
+  "common": { "viewAll": "সব দেখুন", "explore": "অন্বেষণ করুন", "viewDetails": "বিস্তারিত", "bookNow": "বুক করুন", "continue": "এগিয়ে যান", "back": "পিছনে", "cancel": "বাতিল", "confirm": "নিশ্চিত করুন", "submit": "জমা দিন", "perPerson": "জনপ্রতি", "startingFrom": "শুরু", "days": "দিন", "nights": "রাত", "travelers": "ভ্রমণকারী", "budget": "বাজেট (INR)" },
+  "hero": { "eyebrow": "২৮টি রাজ্য · ৮টি কেন্দ্রশাসিত অঞ্চল · ২২টি ভাষা", "title": "বিশ্বকে আবিষ্কার করুন। সাধারণের ঊর্ধ্বে ভ্রমণ করুন।", "subtitle": "হিমালয় থেকে সুন্দরবন ও কেরালা — স্বচ্ছ INR মূল্যে ভারতের প্রতিটি কোণা ঘুরে দেখুন।", "searchPlaceholder": "দার্জিলিং, কাশ্মীর, পুরী, কেরালা...", "dateLabel": "যাত্রার তারিখ", "travelersLabel": "ভ্রমণকারী", "searchBtn": "খুঁজুন" },
+  "regions": { "sectionTitle": "ভারতের প্রতিটি অঞ্চল আবিষ্কার করুন", "north": "উত্তর ভারত", "south": "দক্ষিণ ভারত", "east": "পূর্ব ভারত", "west": "পশ্চিম ভারত", "central": "মধ্য ভারত", "northeast": "উত্তর-পূর্ব ভারত", "ut": "কেন্দ্রশাসিত অঞ্চল" },
+  "home": { "popularTitle": "জনপ্রিয় গন্তব্য", "featuredTitle": "বিশেষ ভ্রমণ প্যাকেজ" },
+  "booking": { "travelerTitle": "ভ্রমণকারীর তথ্য", "checkoutTitle": "মূল্য বিশ্লেষণ ও চেকআউট" },
+  "voucher": { "title": "ডিজিটাল ভ্রমণ ভাউচার" },
+  "dashboard": { "title": "গ্রাহক ড্যাশবোর্ড" },
+  "cancellation": { "title": "বাতিলকরণের অনুরোধ" }
+}

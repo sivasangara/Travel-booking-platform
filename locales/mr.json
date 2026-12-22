@@ -1,0 +1,13 @@
+{
+  "meta": { "lang": "mr", "name": "Marathi", "nativeName": "मराठी", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "अखिल भारतीय प्रवास मंच" },
+  "nav": { "home": "मुख्यपृष्ठ", "destinations": "ठिकाणे", "packages": "पॅकेजेस", "experiences": "अनुभव", "about": "आमच्याबद्दल", "contact": "संपर्क", "saved": "जतन केलेल्या सहली", "myBookings": "माझे बुकिंग", "dashboard": "डॅशबोर्ड", "admin": "अ‍ॅडमिन", "login": "लॉग इन", "register": "नोंदणी", "logout": "लॉग आउट", "language": "भाषा", "searchLanguage": "22 भारतीय भाषा शोधा...", "selectLanguage": "भाषा निवडा" },
+  "common": { "viewAll": "सर्व पहा", "explore": "एक्सप्लोर करा", "viewDetails": "तपशील पहा", "bookNow": "आता बुक करा", "continue": "पुढे जा", "back": "मागे", "cancel": "रद्द करा", "confirm": "पुष्टी करा", "submit": "सबमिट करा", "perPerson": "प्रति व्यक्ती", "startingFrom": "सुरुवातीची किंमत", "days": "दिवस", "nights": "रात्री", "travelers": "प्रवासी", "budget": "बजेट (INR)" },
+  "hero": { "eyebrow": "28 राज्ये · 8 केंद्रशासित प्रदेश · 22 भाषा", "title": "जगाचा शोध घ्या. सामान्यांपलीकडे प्रवास करा.", "subtitle": "हिमालयाच्या शिखरांपासून कोकण व केरळच्या किनाऱ्यांपर्यंत — पारदर्शक INR किमतीसह भारताची सफर.", "searchPlaceholder": "गोवा, लोणावळा, काश्मीर, केरळ...", "dateLabel": "प्रस्थान तारीख", "travelersLabel": "प्रवासी", "searchBtn": "सहली शोधा" },
+  "regions": { "sectionTitle": "भारतातील प्रत्येक प्रदेशाचा शोध घ्या", "north": "उत्तर भारत", "south": "दक्षिण भारत", "east": "पूर्व भारत", "west": "पश्चिम भारत", "central": "मध्य भारत", "northeast": "ईशान्य भारत", "ut": "केंद्रशासित प्रदेश" },
+  "home": { "popularTitle": "लोकप्रिय ठिकाणे", "featuredTitle": "विशेष प्रवास पॅकेजेस" },
+  "booking": { "travelerTitle": "प्रवासी माहिती", "checkoutTitle": "किंमत तपशील व चेकआउट" },
+  "voucher": { "title": "डिजिटल प्रवास व्हाउचर" },
+  "dashboard": { "title": "ग्राहक डॅशबोर्ड" },
+  "cancellation": { "title": "रद्दीकरण विनंती" }
+}

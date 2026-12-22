@@ -1,0 +1,241 @@
+/* ==========================================================================
+   Responsive Design (320px → 1920px) & Print-Friendly Voucher CSS
+   ========================================================================== */
+
+/* Large Desktops (1366px - 1920px) */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1340px;
+  }
+}
+
+/* Small Laptops & Landscape Tablets (<= 1180px) */
+@media (max-width: 1180px) {
+  .nav-desktop {
+    display: none;
+  }
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+  .region-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hero-search-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .hero-search-grid .search-submit-btn {
+    grid-column: span 3;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .detail-layout,
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+  .booking-panel {
+    position: static;
+  }
+}
+
+/* Tablets (<= 1024px) */
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+  .filter-sidebar {
+    position: static;
+    display: none;
+  }
+  .filter-sidebar.is-mobile-open {
+    display: block;
+    margin-bottom: var(--space-5);
+  }
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-nav {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .dash-nav-btn {
+    width: auto;
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+  .offer-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Tablets & Large Phones (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 68px;
+  }
+  .section {
+    padding-block: var(--space-12);
+  }
+  .grid-3,
+  .grid-2,
+  .inclusion-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  .detail-gallery {
+    grid-template-columns: 1fr;
+  }
+  .detail-gallery-side {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: auto;
+  }
+  .voucher-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-12) var(--space-14);
+  }
+  .hero-search-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-search-grid .search-submit-btn {
+    grid-column: span 1;
+  }
+  .region-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .header-auth-desktop {
+    display: none;
+  }
+  .itinerary-item {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
+/* Standard & Small Phones (<= 480px down to 320px) */
+@media (max-width: 480px) {
+  .container,
+  .container-narrow {
+    padding-inline: var(--space-4);
+  }
+  .brand-logo img {
+    height: 31px;
+  }
+  .lang-btn .lang-label-text {
+    display: none;
+  }
+  .lang-btn {
+    padding: 7px 9px;
+  }
+  .grid-4,
+  .kpi-grid,
+  .footer-grid,
+  .voucher-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .auth-card,
+  .panel-card,
+  .voucher-body,
+  .voucher-header {
+    padding: var(--space-5);
+  }
+  .offer-banner {
+    padding: var(--space-6);
+  }
+  .hero-stats {
+    gap: var(--space-5);
+  }
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .card-footer .btn {
+    width: 100%;
+  }
+  .phone-input-group {
+    flex-direction: column;
+  }
+  .phone-input-group select {
+    width: 100%;
+  }
+  .booking-steps {
+    padding: var(--space-3);
+  }
+  .traveler-popover {
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    min-width: auto;
+  }
+}
+
+/* Ultra-Small Phones (<= 350px) */
+@media (max-width: 350px) {
+  .container {
+    padding-inline: var(--space-3);
+  }
+  .region-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn {
+    padding-inline: 14px;
+  }
+}
+
+/* Filter Toggle Button shown only on tablet/mobile */
+.mobile-filter-toggle {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .mobile-filter-toggle {
+    display: inline-flex;
+  }
+}
+
+/* Print-Friendly Voucher Styles */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .site-header,
+  .env-notice-bar,
+  .site-footer,
+  .no-print,
+  .toast-container,
+  .mobile-drawer,
+  .mobile-drawer-overlay,
+  .skip-link {
+    display: none !important;
+  }
+  .voucher-sheet {
+    border: 1.5px solid #111B3D !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+  }
+  .voucher-header {
+    background: #111B3D !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .section {
+    padding-block: 0 !important;
+  }
+}

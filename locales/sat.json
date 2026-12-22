@@ -1,0 +1,7 @@
+{
+  "meta": { "lang": "sat", "name": "Santali", "nativeName": "ᱥᱟᱱᱛᱟᱲᱤ", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "ᱥᱤᱧᱚᱛ ᱡᱟᱠᱟᱛ ᱥᱟᱸᱜᱷᱟᱨ" },
+  "nav": { "home": "ᱚᱲᱟᱜ", "destinations": "ᱴᱷᱟᱶᱠᱚ", "packages": "ᱯᱮᱠᱮᱡᱽ", "experiences": "ᱟᱹᱱᱩᱵᱷᱚᱵᱽ", "about": "ᱟᱞᱮ ᱵᱟᱵᱚᱛ", "contact": "ᱥᱟᱹᱜᱟᱹᱭ", "saved": "ᱥᱟᱧᱪᱟᱣ ᱥᱟᱸᱜᱷᱟᱨ", "myBookings": "ᱤᱧᱟᱜ ᱵᱩᱠᱤᱝ", "dashboard": "ᱰᱮᱥᱵᱚᱨᱰ", "login": "ᱞᱚᱜᱽ ᱤᱱ", "register": "ᱨᱮᱡᱤᱥᱴᱟᱨ", "language": "ᱯᱟᱹᱨᱥᱤ", "selectLanguage": "ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ" },
+  "common": { "viewAll": "ᱡᱚᱛᱚ ᱧᱮᱞ ᱢᱮ", "explore": "ᱥᱮᱸᱫᱽᱨᱟ", "viewDetails": "ᱵᱤᱵᱽᱨᱚᱱ", "bookNow": "ᱵᱩᱠ ᱢᱮ", "perPerson": "ᱢᱤᱫ ᱦᱚᱲ" },
+  "hero": { "eyebrow": "28 ᱯᱚᱱᱚᱛ · 8 UT · 22 ᱯᱟᱹᱨᱥᱤ", "title": "ᱫᱷᱟᱹᱨᱛᱤ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ। ᱱᱟᱯᱟᱭ ᱥᱟᱸᱜᱷᱟᱨ ᱢᱮ।", "subtitle": "INR ᱫᱟᱢ ᱥᱟᱶ ᱥᱤᱧᱚᱛ ᱡᱟᱠᱟᱛ ᱥᱟᱸᱜᱷᱟᱨ ᱢᱮ।", "searchBtn": "ᱥᱮᱸᱫᱽᱨᱟ" }
+}

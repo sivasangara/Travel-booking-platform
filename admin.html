@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration Portal — BharatVoyage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="admin">
+  <div id="site-header-mount"></div>
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;margin-bottom:8px">RBAC Protected Shell</span>
+        <h1 data-i18n="admin.title">Administration Portal</h1>
+        <p>Manage destinations, packages, departures, reservations, and cancellation requests once connected to backend authorization.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="alert alert-error mb-6">
+          <span data-i18n="admin.authWarning">Security Notice: This is a frontend interface shell only. Every admin route and action MUST be enforced by backend role-based access control (RBAC). Hiding buttons is not security.</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">States &amp; UTs</div><div class="kpi-value" id="kpiAdminStates">36</div></div>
+          <div class="kpi-card"><div class="kpi-label">Seed Destinations</div><div class="kpi-value" id="kpiAdminDests">0</div></div>
+          <div class="kpi-card"><div class="kpi-label">Seed Packages</div><div class="kpi-value" id="kpiAdminPkgs">0</div></div>
+          <div class="kpi-card"><div class="kpi-label">Preview Requests</div><div class="kpi-value" id="kpiAdminReqs">0</div></div>
+        </div>
+
+        <div class="tabs-nav">
+          <button type="button" class="tab-btn is-active" data-admin-tab="packages">Packages</button>
+          <button type="button" class="tab-btn" data-admin-tab="bookings">Reservation Requests</button>
+          <button type="button" class="tab-btn" data-admin-tab="cancellations">Cancellation Requests</button>
+        </div>
+
+        <div data-admin-panel="packages">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+            <input type="search" id="adminPkgSearch" class="form-control" style="max-width:320px" placeholder="Search packages by title, state, ID..." />
+          </div>
+          <div id="adminPackagesTable"></div>
+        </div>
+
+        <div data-admin-panel="bookings" class="hidden">
+          <div id="adminBookingsTable"></div>
+        </div>
+
+        <div data-admin-panel="cancellations" class="hidden">
+          <div id="adminCancelsTable"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer-mount"></div>
+  <script src="js/config.js"></script><script src="js/data/states-data.js"></script><script src="js/data/destinations-data.js"></script><script src="js/data/packages-data.js"></script><script src="js/storage.js"></script><script src="js/api.js"></script><script src="js/data-service.js"></script><script src="js/validation.js"></script><script src="js/ui.js"></script><script src="js/i18n.js"></script><script src="js/components.js"></script><script src="js/navigation.js"></script><script src="js/destinations.js"></script><script src="js/packages.js"></script><script src="js/booking.js"></script><script src="js/dashboard.js"></script><script src="js/voucher.js"></script><script src="js/auth.js"></script><script src="js/admin.js"></script><script src="js/app.js"></script>
+</body>
+</html>

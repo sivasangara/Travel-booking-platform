@@ -1,0 +1,7 @@
+{
+  "meta": { "lang": "mai", "name": "Maithili", "nativeName": "मैथिली", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "अखिल भारतीय यात्रा मंच" },
+  "nav": { "home": "होम", "destinations": "गंतव्य", "packages": "पैकेज", "experiences": "अनुभव", "about": "हमर बारे मे", "contact": "संपर्क", "saved": "सहेजल यात्रा", "myBookings": "हमर बुकिंग", "dashboard": "डैशबोर्ड", "login": "लॉग इन", "register": "पंजीयन", "language": "भाषा", "selectLanguage": "भाषा चुनू" },
+  "common": { "viewAll": "सब देखू", "explore": "खोजू", "viewDetails": "विवरण", "bookNow": "बुक करू", "perPerson": "प्रति व्यक्ति" },
+  "hero": { "eyebrow": "२८ राज्य · ८ UT · २२ भाषा", "title": "दुनिया खोजू। सामान्य सँ आगू यात्रा करू।", "subtitle": "पारदर्शी INR मूल्यक संग संपूर्ण भारतक यात्रा।", "searchBtn": "खोजू" }
+}

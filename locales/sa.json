@@ -1,0 +1,8 @@
+{
+  "meta": { "lang": "sa", "name": "Sanskrit", "nativeName": "संस्कृतम्", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "अखिलभारतीययात्रामञ्चः" },
+  "nav": { "home": "गृहम्", "destinations": "स्थानानि", "packages": "समुच्चयाः", "experiences": "अनुभवाः", "about": "अस्माकं विषये", "contact": "सम्पर्कः", "saved": "रक्षिताः यात्राः", "myBookings": "मम आरक्षणाः", "dashboard": "नियन्त्रणपट्टः", "login": "प्रवेशः", "register": "पञ्जीकरणम्", "language": "भाषा", "selectLanguage": "भाषां चिनुत" },
+  "common": { "viewAll": "सर्वं पश्यत", "explore": "अन्वेषयत", "viewDetails": "विवरणम्", "bookNow": "आरक्षणं कुरुत", "perPerson": "प्रतिव्यक्ति", "days": "दिनानि", "nights": "रात्रयः", "travelers": "यात्रिणः" },
+  "hero": { "eyebrow": "२८ राज्यानि · ८ केन्द्रशासितप्रदेशाः · २२ भाषाः", "title": "विश्वम् अन्वेषयत। सामान्यतः परं यात्रां कुरुत।", "subtitle": "हिमालयात् केरलपर्यन्तं पारदर्शक INR मूल्येन भारतस्य सौन्दर्यं पश्यत।", "searchBtn": "अन्वेषयत" },
+  "regions": { "sectionTitle": "भारतस्य प्रत्येकं प्रदेशम् अन्वेषयत", "north": "उत्तरभारतम्", "south": "दक्षिणभारतम्", "east": "पूर्वभारतम्", "west": "पश्चिमभारतम्", "central": "मध्यभारतम्", "northeast": "ईशान्यभारतम्", "ut": "केन्द्रशासितप्रदेशाः" }
+}

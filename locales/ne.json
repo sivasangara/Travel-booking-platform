@@ -1,0 +1,7 @@
+{
+  "meta": { "lang": "ne", "name": "Nepali", "nativeName": "नेपाली", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "अखिल भारतीय यात्रा प्लेटफर्म" },
+  "nav": { "home": "गृहपृष्ठ", "destinations": "गन्तव्यहरू", "packages": "प्याकेजहरू", "experiences": "अनुभवहरू", "about": "हाम्रो बारेमा", "contact": "सम्पर्क", "saved": "बचत यात्रा", "myBookings": "मेरा बुकिङ", "dashboard": "ड्यासबोर्ड", "login": "लग इन", "register": "दर्ता", "language": "भाषा", "selectLanguage": "भाषा छान्नुहोस्" },
+  "common": { "viewAll": "सबै हेर्नुहोस्", "explore": "अन्वेषण गर्नुहोस्", "viewDetails": "विवरण", "bookNow": "बुक गर्नुहोस्", "perPerson": "प्रति व्यक्ति", "days": "दिन", "nights": "रात" },
+  "hero": { "eyebrow": "२८ राज्य · ८ केन्द्रशासित प्रदेश · २२ भाषा", "title": "संसार खोज्नुहोस्। सामान्यभन्दा पर यात्रा गर्नुहोस्।", "subtitle": "दार्जिलिङ र हिमालयदेखि केरलासम्म — पारदर्शी INR मूल्यमा भारत भ्रमण।", "searchBtn": "खोज्नुहोस्" }
+}

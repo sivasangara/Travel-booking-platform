@@ -1,0 +1,12 @@
+{
+  "meta": { "lang": "pa", "name": "Punjabi", "nativeName": "ਪੰਜਾਬੀ", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "ਅਖਿਲ ਭਾਰਤੀ ਯਾਤਰਾ ਪਲੇਟਫਾਰਮ" },
+  "nav": { "home": "ਹੋਮ", "destinations": "ਥਾਵਾਂ", "packages": "ਪੈਕੇਜ", "experiences": "ਅਨੁਭਵ", "about": "ਸਾਡੇ ਬਾਰੇ", "contact": "ਸੰਪਰਕ", "saved": "ਸੰਭਾਲੀਆਂ ਯਾਤਰਾਵਾਂ", "myBookings": "ਮੇਰੀਆਂ ਬੁਕਿੰਗਾਂ", "dashboard": "ਡੈਸ਼ਬੋਰਡ", "admin": "ਐਡਮਿਨ", "login": "ਲਾਗ ਇਨ", "register": "ਰਜਿਸਟਰ", "logout": "ਲਾਗ ਆਉਟ", "language": "ਭਾਸ਼ਾ", "searchLanguage": "22 ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ ਖੋਜੋ...", "selectLanguage": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ" },
+  "common": { "viewAll": "ਸਭ ਦੇਖੋ", "explore": "ਖੋਜੋ", "viewDetails": "ਵੇਰਵਾ", "bookNow": "ਬੁੱਕ ਕਰੋ", "continue": "ਅੱਗੇ ਵਧੋ", "back": "ਪਿੱਛੇ", "cancel": "ਰੱਦ ਕਰੋ", "perPerson": "ਪ੍ਰਤੀ ਵਿਅਕਤੀ", "startingFrom": "ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ", "days": "ਦਿਨ", "nights": "ਰਾਤਾਂ", "travelers": "ਯਾਤਰੀ" },
+  "hero": { "eyebrow": "28 ਰਾਜ · 8 ਕੇਂਦਰ ਸ਼ਾਸਿਤ ਪ੍ਰਦੇਸ਼ · 22 ਭਾਸ਼ਾਵਾਂ", "title": "ਦੁਨੀਆ ਦੀ ਖੋਜ ਕਰੋ। ਸਾਧਾਰਨ ਤੋਂ ਪਰੇ ਯਾਤਰਾ ਕਰੋ।", "subtitle": "ਅੰਮ੍ਰਿਤਸਰ ਤੋਂ ਹਿਮਾਲਿਆ ਅਤੇ ਕੇਰਲ ਤੱਕ — ਪਾਰਦਰਸ਼ੀ INR ਕੀਮਤਾਂ ਨਾਲ ਭਾਰਤ ਦੀ ਸੈਰ।", "searchPlaceholder": "ਅੰਮ੍ਰਿਤਸਰ, ਸ਼ਿਮਲਾ, ਕਸ਼ਮੀਰ, ਲਦਾਖ...", "dateLabel": "ਰਵਾਨਗੀ ਮਿਤੀ", "travelersLabel": "ਯਾਤਰੀ", "searchBtn": "ਯਾਤਰਾ ਖੋਜੋ" },
+  "regions": { "sectionTitle": "ਭਾਰਤ ਦੇ ਹਰ ਖੇਤਰ ਦੀ ਖੋਜ ਕਰੋ", "north": "ਉੱਤਰ ਭਾਰਤ", "south": "ਦੱਖਣ ਭਾਰਤ", "east": "ਪੂਰਬ ਭਾਰਤ", "west": "ਪੱਛਮ ਭਾਰਤ", "central": "ਮੱਧ ਭਾਰਤ", "northeast": "ਉੱਤਰ-ਪੂਰਬ ਭਾਰਤ", "ut": "ਕੇਂਦਰ ਸ਼ਾਸਿਤ ਪ੍ਰਦੇਸ਼" },
+  "home": { "popularTitle": "ਪ੍ਰਸਿੱਧ ਥਾਵਾਂ", "featuredTitle": "ਖ਼ਾਸ ਯਾਤਰਾ ਪੈਕੇਜ" },
+  "booking": { "travelerTitle": "ਯਾਤਰੀ ਵੇਰਵਾ", "checkoutTitle": "ਕੀਮਤ ਵੇਰਵਾ ਤੇ ਚੈੱਕਆਉਟ" },
+  "voucher": { "title": "ਡਿਜੀਟਲ ਯਾਤਰਾ ਵਾਊਚਰ" },
+  "dashboard": { "title": "ਗਾਹਕ ਡੈਸ਼ਬੋਰਡ" }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": { "lang": "brx", "name": "Bodo", "nativeName": "बड़ो", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "भारत-नां दावबायनाय प्लेटफर्म" },
+  "nav": { "home": "नख'", "destinations": "थावनि", "packages": "पेकेज", "experiences": "मिथिनाय", "about": "जोंनि सोमोन्दै", "contact": "जगाजग", "saved": "दोन्नाय दावबायनाय", "myBookings": "आंनि बुकिं", "dashboard": "डेसबर्ड", "login": "लग इन", "register": "मुं थिसननाय", "language": "राव", "selectLanguage": "राव सायख'" },
+  "common": { "viewAll": "गासैखौबो नाय", "explore": "नागिर", "viewDetails": "गुवारै", "bookNow": "बुक खालाम", "perPerson": "सासेनि" },
+  "hero": { "eyebrow": "28 राइजो · 8 UT · 22 राव", "title": "मुलुगखौ नागिरना दिहुन। गोरोन्थि गैयै दावबाय।", "subtitle": "रोखा INR बेसेनजों भारतनि गासैबो थावनिखौ नाय।", "searchBtn": "नागिर" }
+}

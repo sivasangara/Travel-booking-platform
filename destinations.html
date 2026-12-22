@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations &amp; Packages — BharatVoyage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Ol+Chiki:wght@400;600;700&family=Noto+Sans+Oriya:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-page="destinations">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <span data-i18n="nav.destinations">Destinations</span>
+        </nav>
+        <h1 data-i18n="catalog.title">All-India Destinations &amp; Packages</h1>
+        <p data-i18n="catalog.subtitle">Search and filter structured sample destinations across 28 states, 8 Union Territories, budgets in INR, and travel styles.</p>
+      </div>
+    </section>
+
+    <section class="section" id="catalogTopAnchor">
+      <div class="container">
+        <div class="alert alert-info mb-6">
+          <span><strong>Sample Catalog Notice:</strong> <span data-i18n="catalog.inventoryNotice">Seed catalog only: live seats, departure schedules, and final pricing must be verified via backend API before confirmation.</span></span>
+        </div>
+
+        <!-- Region Filter Chips -->
+        <div class="chip-bar" role="group" aria-label="Filter by region">
+          <button type="button" class="filter-chip is-active" data-region-chip="all" data-i18n="common.allRegions">All Regions</button>
+          <button type="button" class="filter-chip" data-region-chip="north" data-i18n="regions.north">North India</button>
+          <button type="button" class="filter-chip" data-region-chip="south" data-i18n="regions.south">South India</button>
+          <button type="button" class="filter-chip" data-region-chip="east" data-i18n="regions.east">East India</button>
+          <button type="button" class="filter-chip" data-region-chip="west" data-i18n="regions.west">West India</button>
+          <button type="button" class="filter-chip" data-region-chip="central" data-i18n="regions.central">Central India</button>
+          <button type="button" class="filter-chip" data-region-chip="northeast" data-i18n="regions.northeast">Northeast India</button>
+          <button type="button" class="filter-chip" data-region-chip="ut" data-i18n="regions.ut">Union Territories</button>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Sidebar Filters -->
+          <aside class="filter-sidebar" id="filterSidebar" aria-label="Catalog Filters">
+            <div class="flex items-center justify-between mb-4">
+              <h3 data-i18n="common.filterTitle">Filters</h3>
+              <button type="button" class="btn btn-ghost btn-sm" id="catClearFilters" data-i18n="common.clearFilters">Clear All</button>
+            </div>
+
+            <div class="filter-group search-suggest-wrap">
+              <label for="catSearch" class="filter-title" style="display:block" data-i18n="hero.searchLabel">Search</label>
+              <input type="search" id="catSearch" class="form-control" autocomplete="off" placeholder="City, state, package..." />
+              <div class="search-suggestions" id="catSuggestList" role="listbox"></div>
+            </div>
+
+            <div class="filter-group">
+              <label for="catRegion" class="filter-title" style="display:block" data-i18n="common.region">Region</label>
+              <select id="catRegion" class="form-control"></select>
+            </div>
+
+            <div class="filter-group">
+              <label for="catState" class="filter-title" style="display:block" data-i18n="common.state">State / UT</label>
+              <select id="catState" class="form-control"></select>
+            </div>
+
+            <div class="filter-group">
+              <label for="catCategory" class="filter-title" style="display:block" data-i18n="common.category">Category</label>
+              <select id="catCategory" class="form-control"></select>
+            </div>
+
+            <div class="filter-group">
+              <label for="catType" class="filter-title" style="display:block">Travel Style</label>
+              <select id="catType" class="form-control">
+                <option value="all">All Styles</option>
+                <option value="family">Family</option>
+                <option value="couple">Couple / Honeymoon</option>
+                <option value="solo">Solo</option>
+                <option value="group">Group</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="catBudget" class="filter-title" style="display:block" data-i18n="common.budget">Budget (INR)</label>
+              <select id="catBudget" class="form-control"></select>
+            </div>
+
+            <div class="filter-group">
+              <label for="catDuration" class="filter-title" style="display:block" data-i18n="common.duration">Duration</label>
+              <select id="catDuration" class="form-control"></select>
+            </div>
+          </aside>
+
+          <!-- Main Results Area -->
+          <div>
+            <div class="catalog-toolbar">
+              <div class="flex items-center gap-3 flex-wrap">
+                <button type="button" class="btn btn-secondary btn-sm mobile-filter-toggle" id="mobileFilterToggle" data-i18n="common.filterTitle">Filters</button>
+                <strong style="font-size:14px" id="catalogCountLabel">Loading...</strong>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" class="filter-chip is-active" data-view-toggle="packages" data-i18n="nav.packages">Packages</button>
+                <button type="button" class="filter-chip" data-view-toggle="destinations" data-i18n="nav.destinations">Destinations</button>
+                <label for="catSort" class="sr-only">Sort</label>
+                <select id="catSort" class="form-control" style="min-height:36px;padding:6px 10px;width:auto">
+                  <option value="popular" data-i18n="catalog.sortPopular">Sort: Popularity</option>
+                  <option value="price-asc" data-i18n="catalog.sortPriceAsc">Price: Low to High</option>
+                  <option value="price-desc" data-i18n="catalog.sortPriceDesc">Price: High to Low</option>
+                  <option value="duration" data-i18n="catalog.sortDuration">Duration</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-3" id="catalogResultsGrid"></div>
+            <div class="pagination" id="catalogPagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 28 States + 8 UTs Directory -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">28 States · 8 Union Territories</span>
+            <h2 data-i18n="catalog.statesDirectoryTitle">Complete 28 States &amp; 8 Union Territories Directory</h2>
+            <p class="section-subtitle" data-i18n="catalog.statesDirectorySubtitle">Select any state or Union Territory to filter destinations and packages.</p>
+          </div>
+        </div>
+        <div class="states-grid" id="statesDirectoryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data/states-data.js"></script>
+  <script src="js/data/destinations-data.js"></script>
+  <script src="js/data/packages-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/data-service.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/destinations.js"></script>
+  <script src="js/packages.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/voucher.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

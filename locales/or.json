@@ -1,0 +1,8 @@
+{
+  "meta": { "lang": "or", "name": "Odia", "nativeName": "ଓଡ଼ିଆ", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "ସର୍ବଭାରତୀୟ ଭ୍ରମଣ ମଞ୍ଚ" },
+  "nav": { "home": "ମୁଖ୍ୟପୃଷ୍ଠା", "destinations": "ଗନ୍ତବ୍ୟ", "packages": "ପ୍ୟାକେଜ୍", "experiences": "ଅନୁଭୂତି", "about": "ଆମ ବିଷୟରେ", "contact": "ଯୋଗାଯୋଗ", "saved": "ସଂରକ୍ଷିତ ଭ୍ରମଣ", "myBookings": "ମୋର ବୁକିଂ", "dashboard": "ଡ୍ୟାସବୋର୍ଡ", "login": "ଲଗ୍ ଇନ୍", "register": "ପଞ୍ଜୀକରଣ", "language": "ଭାଷା", "selectLanguage": "ଭାଷା ବାଛନ୍ତୁ" },
+  "common": { "viewAll": "ସବୁ ଦେଖନ୍ତୁ", "explore": "ଅନ୍ୱେଷଣ", "viewDetails": "ବିବରଣୀ", "bookNow": "ବୁକ୍ କରନ୍ତୁ", "perPerson": "ଜଣପିଛା", "days": "ଦିନ", "nights": "ରାତି", "travelers": "ଯାତ୍ରୀ" },
+  "hero": { "eyebrow": "28 ରାଜ୍ୟ · 8 କେନ୍ଦ୍ରଶାସିତ ଅଞ୍ଚଳ · 22 ଭାଷା", "title": "ଦୁନିଆକୁ ଆବିଷ୍କାର କରନ୍ତୁ। ସାଧାରଣଠାରୁ ଉର୍ଦ୍ଧ୍ୱରେ ଭ୍ରମଣ କରନ୍ତୁ।", "subtitle": "ପୁରୀ ଓ କୋଣାର୍କରୁ ହିମାଳୟ ଓ କେରଳ ପର୍ଯ୍ୟନ୍ତ — ସ୍ୱଚ୍ଛ INR ମୂଲ୍ୟରେ ଭାରତ ଭ୍ରମଣ।", "searchBtn": "ଖୋଜନ୍ତୁ" },
+  "regions": { "sectionTitle": "ଭାରତର ପ୍ରତ୍ୟେକ ଅଞ୍ଚଳ ଖୋଜନ୍ତୁ", "north": "ଉତ୍ତର ଭାରତ", "south": "ଦକ୍ଷିଣ ଭାରତ", "east": "ପୂର୍ବ ଭାରତ", "west": "ପଶ୍ଚିମ ଭାରତ", "central": "ମଧ୍ୟ ଭାରତ", "northeast": "ଉତ୍ତର-ପୂର୍ବ ଭାରତ", "ut": "କେନ୍ଦ୍ରଶାସିତ ଅଞ୍ଚଳ" }
+}

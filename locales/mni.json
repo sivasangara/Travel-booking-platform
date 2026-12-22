@@ -1,0 +1,7 @@
+{
+  "meta": { "lang": "mni", "name": "Manipuri", "nativeName": "মৈতৈলোন্", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "পান-ইণ্ডিয়া ত্ৰাভেল প্লেটফৰ্ম" },
+  "nav": { "home": "মরু", "destinations": "মফমশিং", "packages": "পেকেজশিং", "experiences": "অভিজ্ঞতা", "about": "ঐখোয়গী মরমদা", "contact": "পাউ ফাওবা", "saved": "সেব তৌরবা খোঙচৎ", "myBookings": "ঐগী বুকিং", "dashboard": "ডেশবোর্ড", "login": "লগ ইন", "register": "রেজিস্টর", "language": "লোন", "selectLanguage": "লোন খল্লু" },
+  "common": { "viewAll": "পুম্নমক য়েংউ", "explore": "থিরু", "viewDetails": "মরিক চুম্বা", "bookNow": "বুক তৌরু", "perPerson": "মী অমদা" },
+  "hero": { "eyebrow": "রাজ্য ২৮ · UT ৮ · লোন ২২", "title": "মালেম অসি খংবিয়ু। অখন্নবা খোঙচৎ চৎপিয়ু।", "subtitle": "ভারতকী মফম খুদিংদা INR মমল চুম্না খোঙচৎ।", "searchBtn": "থিরু" }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": { "lang": "doi", "name": "Dogri", "nativeName": "डोगरी", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "अखिल भारतीय यात्रा मंच" },
+  "nav": { "home": "घर", "destinations": "जगह", "packages": "पैकेज", "experiences": "तजुर्बे", "about": "साढे बारै", "contact": "संपर्क", "saved": "सहेजियां यात्राएं", "myBookings": "मेरियां बुकिंग", "dashboard": "डैशबोर्ड", "login": "लाग इन", "register": "रजिस्टर", "language": "भाशा", "selectLanguage": "अपनी भाशा चुनो" },
+  "common": { "viewAll": "सारे दिक्खो", "explore": "तुप्पो", "viewDetails": "वेरवा", "bookNow": "बुक करो", "perPerson": "प्रति बंदा" },
+  "hero": { "eyebrow": "28 राज्य · 8 UT · 22 भाशां", "title": "दुनिया तुप्पो। आम थमां वक्ख सफर करो।", "subtitle": "जम्मू-कश्मीर शा केरला तगर — साफ INR कीमत कन्नै भारत यात्रा।", "searchBtn": "तुप्पो" }
+}

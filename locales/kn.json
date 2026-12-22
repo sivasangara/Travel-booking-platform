@@ -1,0 +1,13 @@
+{
+  "meta": { "lang": "kn", "name": "Kannada", "nativeName": "ಕನ್ನಡ", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "ಅಖಿಲ ಭಾರತ ಪ್ರವಾಸ ವೇದಿಕೆ" },
+  "nav": { "home": "ಮುಖಪುಟ", "destinations": "ಸ್ಥಳಗಳು", "packages": "ಪ್ಯಾಕೇಜ್‌ಗಳು", "experiences": "ಅನುಭವಗಳು", "about": "ನಮ್ಮ ಬಗ್ಗೆ", "contact": "ಸಂಪರ್ಕಿಸಿ", "saved": "ಉಳಿಸಿದ ಪ್ರವಾಸಗಳು", "myBookings": "ನನ್ನ ಬುಕಿಂಗ್‌ಗಳು", "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್", "admin": "ನಿರ್ವಹಣೆ", "login": "ಲಾಗಿನ್", "register": "ನೋಂದಣಿ", "logout": "ಲಾಗ್ ಔಟ್", "language": "ಭಾಷೆ", "searchLanguage": "22 ಭಾರತೀಯ ಭಾಷೆಗಳನ್ನು ಹುಡುಕಿ...", "selectLanguage": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ" },
+  "common": { "viewAll": "ಎಲ್ಲಾ ನೋಡಿ", "explore": "ಅನ್ವೇಷಿಸಿ", "viewDetails": "ವಿವರಗಳು", "bookNow": "ಈಗ ಬುಕ್ ಮಾಡಿ", "continue": "ಮುಂದುವರಿಯಿರಿ", "back": "ಹಿಂದೆ", "cancel": "ರದ್ದುಮಾಡಿ", "confirm": "ಖಚಿತಪಡಿಸಿ", "submit": "ಸಲ್ಲಿಸಿ", "save": "ಉಳಿಸಿ", "clearFilters": "ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ", "perPerson": "ಪ್ರತಿ ವ್ಯಕ್ತಿಗೆ", "startingFrom": "ಆರಂಭಿಕ ಬೆಲೆ", "days": "ದಿನಗಳು", "nights": "ರಾತ್ರಿಗಳು", "adults": "ವಯಸ್ಕರು", "children": "ಮಕ್ಕಳು", "travelers": "ಪ್ರಯಾಣಿಕರು", "region": "ಪ್ರದೇಶ", "state": "ರಾಜ್ಯ / UT", "budget": "ಬಜೆಟ್ (INR)" },
+  "hero": { "eyebrow": "28 ರಾಜ್ಯಗಳು · 8 ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳು · 22 ಭಾಷೆಗಳು", "title": "ಪ್ರಪಂಚವನ್ನು ಅನ್ವೇಷಿಸಿ. ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಮೀರಿ ಪ್ರಯಾಣಿಸಿ.", "subtitle": "ಹಿಮಾಲಯದ ಶಿಖರಗಳಿಂದ ಕೇರಳದ ಹಿನ್ನೀರಿನವರೆಗೆ — ಪಾರದರ್ಶಕ INR ದರಗಳೊಂದಿಗೆ ಭಾರತವನ್ನು ಸುತ್ತಿ.", "searchPlaceholder": "ಹಂಪಿ, ಮೈಸೂರು, ಕೂರ್ಗ್, ಕಾಶ್ಮೀರ...", "dateLabel": "ಹೊರಡುವ ದಿನಾಂಕ", "travelersLabel": "ಪ್ರಯಾಣಿಕರು", "searchBtn": "ಪ್ರವಾಸ ಹುಡುಕಿ" },
+  "regions": { "sectionTitle": "ಭಾರತದ ಪ್ರತಿಯೊಂದು ಪ್ರದೇಶವನ್ನು ಅನ್ವೇಷಿಸಿ", "north": "ಉತ್ತರ ಭಾರತ", "south": "ದಕ್ಷಿಣ ಭಾರತ", "east": "ಪೂರ್ವ ಭಾರತ", "west": "ಪಶ್ಚಿಮ ಭಾರತ", "central": "ಮಧ್ಯ ಭಾರತ", "northeast": "ಈಶಾನ್ಯ ಭಾರತ", "ut": "ಕೇಂದ್ರಾಡಳಿತ ಪ್ರದೇಶಗಳು" },
+  "home": { "popularTitle": "ಜನಪ್ರಿಯ ಸ್ಥಳಗಳು", "featuredTitle": "ವಿಶೇಷ ಪ್ರವಾಸ ಪ್ಯಾಕೇಜ್‌ಗಳು", "trendingTitle": "ಭಾರತದಲ್ಲಿ ಟ್ರೆಂಡಿಂಗ್" },
+  "booking": { "travelerTitle": "ಪ್ರಯಾಣಿಕರ ವಿವರಗಳು", "checkoutTitle": "ಬೆಲೆ ವಿವರ ಮತ್ತು ಚೆಕ್‌ಔಟ್", "finalTotal": "ಅಂದಾಜು ಒಟ್ಟು" },
+  "voucher": { "title": "ಡಿಜಿಟಲ್ ಪ್ರಯಾಣ ವೌಚರ್" },
+  "dashboard": { "title": "ಗ್ರಾಹಕ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್" },
+  "cancellation": { "title": "ರದ್ದತಿ ವಿನಂತಿ" }
+}

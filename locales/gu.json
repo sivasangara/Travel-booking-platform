@@ -1,0 +1,13 @@
+{
+  "meta": { "lang": "gu", "name": "Gujarati", "nativeName": "ગુજરાતી", "dir": "ltr" },
+  "brand": { "name": "BharatVoyage", "tagline": "અખિલ ભારતીય પ્રવાસ પ્લેટફોર્મ" },
+  "nav": { "home": "હોમ", "destinations": "સ્થળો", "packages": "પેકેજો", "experiences": "અનુભવો", "about": "અમારા વિશે", "contact": "સંપર્ક", "saved": "સાચવેલી સફરો", "myBookings": "મારું બુકિંગ", "dashboard": "ડેશબોર્ડ", "admin": "એડમિન", "login": "લોગ ઇન", "register": "નોંધણી", "logout": "લોગ આઉટ", "language": "ભાષા", "searchLanguage": "22 ભારતીય ભાષાઓ શોધો...", "selectLanguage": "ભાષા પસંદ કરો" },
+  "common": { "viewAll": "બધું જુઓ", "explore": "અન્વેષણ કરો", "viewDetails": "વિગતો", "bookNow": "બુક કરો", "continue": "આગળ વધો", "back": "પાછળ", "cancel": "રદ કરો", "confirm": "પુષ્ટિ કરો", "submit": "સબમિટ", "perPerson": "વ્યક્તિ દીઠ", "startingFrom": "શરૂઆતની કિંમત", "days": "દિવસ", "nights": "રાત", "travelers": "પ્રવાસીઓ", "budget": "બજેટ (INR)" },
+  "hero": { "eyebrow": "28 રાજ્યો · 8 કેન્દ્રશાસિત પ્રદેશો · 22 ભાષાઓ", "title": "વિશ્વને શોધો. સામાન્યથી પર પ્રવાસ કરો.", "subtitle": "કચ્છના રણથી હિમાલય અને કેરળ સુધી — પારદર્શક INR કિંમતો સાથે ભારતનો પ્રવાસ.", "searchPlaceholder": "કચ્છ, દ્વારકા, કાશ્મીર, જયપુર...", "dateLabel": "પ્રસ્થાન તારીખ", "travelersLabel": "પ્રવાસીઓ", "searchBtn": "પ્રવાસ શોધો" },
+  "regions": { "sectionTitle": "ભારતના દરેક પ્રદેશને જાણો", "north": "ઉત્તર ભારત", "south": "દક્ષિણ ભારત", "east": "પૂર્વ ભારત", "west": "પશ્ચિમ ભારત", "central": "મધ્ય ભારત", "northeast": "પૂર્વોત્તર ભારત", "ut": "કેન્દ્રશાસિત પ્રદેશો" },
+  "home": { "popularTitle": "લોકપ્રિય સ્થળો", "featuredTitle": "ખાસ પ્રવાસ પેકેજો" },
+  "booking": { "travelerTitle": "પ્રવાસીની વિગતો", "checkoutTitle": "કિંમત વિગત અને ચેકઆઉટ" },
+  "voucher": { "title": "ડિજિટલ પ્રવાસ વાઉચર" },
+  "dashboard": { "title": "ગ્રાહક ડેશબોર્ડ" },
+  "cancellation": { "title": "રદ કરવાની વિનંતી" }
+}
