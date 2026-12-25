@@ -12,10 +12,34 @@ import { errorHandler } from "./middleware/errorHandler.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.resolve(__dirname, "../../");
 
+const defaultOrigins = ["http://localhost:5000", "http://127.0.0.1:5000"];
+const allowedOrigins = Array.from(
+  new Set([
+    ...defaultOrigins,
+    ...(Array.isArray(env.clientOrigin)
+      ? env.clientOrigin
+      : String(env.clientOrigin || "")
+          .split(",")
+          .map((origin) => origin.trim())
+          .filter(Boolean)),
+  ])
+);
+
 const app = express();
 
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: env.clientOrigin, credentials: true }));
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
+    credentials: true,
+    allowedHeaders: ["Content-Type", "Authorization", "Accept-Language"],
+  })
+);
 app.use(morgan("dev"));
 app.use(express.json({ limit: "1mb" }));
 app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, max: 200 }));

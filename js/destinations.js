@@ -13,7 +13,9 @@ window.BVDestinationsPage = {
     sort: 'popular',
     page: 1,
     perPage: 9,
-    view: 'packages' // 'packages' or 'destinations'
+    view: 'packages', // 'packages' or 'destinations'
+    dbPackages: null,
+    dbDestinations: null,
   },
 
   async init() {
@@ -28,10 +30,189 @@ window.BVDestinationsPage = {
     this.state.sort = params.get('sort') || 'popular';
     this.state.view = params.get('view') === 'destinations' ? 'destinations' : 'packages';
 
+    await this.loadCatalogFromApi();
     this.populateSelects();
     this.bindControls();
     this.renderStatesDirectory();
     await this.renderResults();
+  },
+
+  normalizeRegionId(region) {
+    const r = String(region || '').trim().toLowerCase();
+    if (!r) return 'north';
+    if (r.includes('union')) return 'ut';
+    if (r.includes('north-east') || r.includes('northeast')) return 'northeast';
+    if (r.includes('north')) return 'north';
+    if (r.includes('south')) return 'south';
+    if (r.includes('east')) return 'east';
+    if (r.includes('west')) return 'west';
+    if (r.includes('central')) return 'central';
+    return r;
+  },
+
+  matchStateCode(stateName) {
+    const needle = String(stateName || '').trim().toLowerCase();
+    if (!needle) return '';
+    const states = window.BV_STATES || [];
+    const exact = states.find(
+      (s) => s.code.toLowerCase() === needle || s.name.toLowerCase() === needle
+    );
+    if (exact) return exact.code;
+    const partial = states.find((s) => s.name.toLowerCase().includes(needle));
+    return partial ? partial.code : '';
+  },
+
+  normalizePackage(raw) {
+    const stateLabel = raw.stateName || raw.destination || raw.state || 'India';
+    const price = Number(raw.priceINR ?? raw.basePricePerTraveler ?? raw.startingPrice ?? 0);
+    return {
+      ...raw,
+      id: raw.id || String(raw._id || ''),
+      title: raw.title || raw.name || 'Travel Package',
+      stateName: stateLabel,
+      stateCode: raw.stateCode || this.matchStateCode(stateLabel),
+      region: this.normalizeRegionId(raw.region),
+      category: String(raw.category || 'heritage').toLowerCase(),
+      durationDays: Number(raw.durationDays ?? 5),
+      durationNights: Number(raw.durationNights ?? 4),
+      priceINR: price,
+      startingPrice: Number(raw.startingPrice ?? price),
+      image: raw.image || 'assets/images/ladakh.jpg',
+      summary: raw.summary || '',
+    };
+  },
+
+  normalizeDestination(raw) {
+    const stateLabel = raw.stateName || raw.state || 'India';
+    const price = Number(raw.startingPrice ?? raw.priceINR ?? raw.basePricePerTraveler ?? 0);
+    return {
+      ...raw,
+      id: raw.id || String(raw._id || ''),
+      name: raw.name || raw.title || 'Destination',
+      stateName: stateLabel,
+      stateCode: raw.stateCode || this.matchStateCode(stateLabel),
+      region: this.normalizeRegionId(raw.region),
+      category: String(raw.category || 'heritage').toLowerCase(),
+      durationDays: Number(raw.durationDays ?? 4),
+      startingPrice: price,
+      image: raw.image || 'assets/images/rajasthan.jpg',
+      summary: raw.summary || '',
+    };
+  },
+
+  mergeWithSeeds(dbItems, seedItems, normalizer, keyFn) {
+    const normalizedDb = (Array.isArray(dbItems) ? dbItems : []).map(normalizer);
+    const normalizedSeeds = (Array.isArray(seedItems) ? seedItems : []).map(normalizer);
+    const seen = new Set(normalizedDb.map((item) => String(keyFn(item) || '').toLowerCase()).filter(Boolean));
+    const extras = normalizedSeeds.filter((item) => {
+      const k = String(keyFn(item) || '').toLowerCase();
+      return !k || !seen.has(k);
+    });
+    return [...normalizedDb, ...extras];
+  },
+
+  async loadCatalogFromApi() {
+    const baseUrl = window.BV_CONFIG?.apiBaseUrl || '/api';
+
+    try {
+      const res = await fetch(`${baseUrl}/packages`);
+      if (res.ok) {
+        const data = await res.json();
+        this.state.dbPackages = data.packages || data.data || [];
+      }
+    } catch {
+      this.state.dbPackages = null;
+    }
+
+    try {
+      const res = await fetch(`${baseUrl}/destinations`);
+      if (res.ok) {
+        const data = await res.json();
+        this.state.dbDestinations = data.destinations || data.data || [];
+      }
+    } catch {
+      this.state.dbDestinations = null;
+    }
+  },
+
+  getAllPackages() {
+    const seeds = window.BV_PACKAGES || [];
+    if (Array.isArray(this.state.dbPackages)) {
+      return this.mergeWithSeeds(
+        this.state.dbPackages,
+        seeds,
+        (p) => this.normalizePackage(p),
+        (p) => p.id || p.title
+      );
+    }
+    return seeds.map((p) => this.normalizePackage(p));
+  },
+
+  getAllDestinations() {
+    const seeds = window.BV_DESTINATIONS || [];
+    if (Array.isArray(this.state.dbDestinations)) {
+      return this.mergeWithSeeds(
+        this.state.dbDestinations,
+        seeds,
+        (d) => this.normalizeDestination(d),
+        (d) => d.id || d.name
+      );
+    }
+    return seeds.map((d) => this.normalizeDestination(d));
+  },
+
+  applyClientFilters(items, isDestView) {
+    const q = (this.state.query || '').trim().toLowerCase();
+    let list = [...items];
+
+    if (q) {
+      list = list.filter((item) =>
+        [item.title, item.name, item.stateName, item.region, item.category, item.summary]
+          .filter(Boolean)
+          .some((v) => String(v).toLowerCase().includes(q))
+      );
+    }
+    if (this.state.region !== 'all') {
+      const targetRegion = this.normalizeRegionId(this.state.region);
+      list = list.filter((item) => this.normalizeRegionId(item.region) === targetRegion);
+    }
+    if (this.state.state !== 'all') {
+      const targetState = String(this.state.state).toLowerCase();
+      list = list.filter(
+        (item) =>
+          String(item.stateCode || '').toLowerCase() === targetState ||
+          String(item.stateName || '').toLowerCase() === targetState
+      );
+    }
+    if (this.state.category !== 'all') {
+      const targetCat = String(this.state.category).toLowerCase();
+      list = list.filter((item) => String(item.category || '').toLowerCase() === targetCat);
+    }
+    if (this.state.budget !== 'all') {
+      const b = window.BV_CONFIG?.budgetRanges?.find((x) => x.id === this.state.budget);
+      if (b) {
+        list = list.filter((item) => {
+          const price = isDestView ? item.startingPrice : item.priceINR;
+          return price >= b.min && price <= b.max;
+        });
+      }
+    }
+    if (this.state.duration !== 'all') {
+      const dur = window.BV_CONFIG?.durationRanges?.find((x) => x.id === this.state.duration);
+      if (dur) {
+        list = list.filter((item) => item.durationDays >= dur.min && item.durationDays <= dur.max);
+      }
+    }
+
+    if (this.state.sort === 'price-asc') {
+      list.sort((a, b) => (isDestView ? a.startingPrice - b.startingPrice : a.priceINR - b.priceINR));
+    } else if (this.state.sort === 'price-desc') {
+      list.sort((a, b) => (isDestView ? b.startingPrice - a.startingPrice : b.priceINR - a.priceINR));
+    } else if (this.state.sort === 'duration') {
+      list.sort((a, b) => (a.durationDays || 0) - (b.durationDays || 0));
+    }
+
+    return list;
   },
 
   populateSelects() {
@@ -154,7 +335,18 @@ window.BVDestinationsPage = {
     });
 
     document.getElementById('catClearFilters')?.addEventListener('click', () => {
-      this.state = { ...this.state, query: '', region: 'all', state: 'all', category: 'all', type: 'all', budget: 'all', duration: 'all', sort: 'popular', page: 1 };
+      this.state = {
+        ...this.state,
+        query: '',
+        region: 'all',
+        state: 'all',
+        category: 'all',
+        type: 'all',
+        budget: 'all',
+        duration: 'all',
+        sort: 'popular',
+        page: 1,
+      };
       this.populateSelects();
       this.renderResults();
     });
@@ -175,40 +367,16 @@ window.BVDestinationsPage = {
     grid.innerHTML = window.BVComponents.loadingSkeletons(6);
 
     try {
-      const filters = {
-        query: this.state.query,
-        region: this.state.region,
-        state: this.state.state,
-        category: this.state.category,
-        type: this.state.type,
-        budget: this.state.budget,
-        duration: this.state.duration,
-        sort: this.state.sort
-      };
-
       const isDestView = this.state.view === 'destinations';
-      let result = isDestView
-        ? await window.BVDataService.getDestinations(filters)
-        : await window.BVDataService.getPackages(filters);
-
-      let items = result.items || [];
-
-      if (isDestView) {
-        if (this.state.budget !== 'all') {
-          const b = window.BV_CONFIG.budgetRanges.find((x) => x.id === this.state.budget);
-          if (b) items = items.filter((d) => d.startingPrice >= b.min && d.startingPrice <= b.max);
-        }
-        if (this.state.duration !== 'all') {
-          const dur = window.BV_CONFIG.durationRanges.find((x) => x.id === this.state.duration);
-          if (dur) items = items.filter((d) => d.durationDays >= dur.min && d.durationDays <= dur.max);
-        }
-        if (this.state.sort === 'price-asc') items.sort((a, b) => a.startingPrice - b.startingPrice);
-        else if (this.state.sort === 'price-desc') items.sort((a, b) => b.startingPrice - a.startingPrice);
-        else if (this.state.sort === 'duration') items.sort((a, b) => a.durationDays - b.durationDays);
-      }
+      const allItems = isDestView ? this.getAllDestinations() : this.getAllPackages();
+      let items = this.applyClientFilters(allItems, isDestView);
 
       if (countEl) {
-        countEl.textContent = `${items.length} ${isDestView ? 'destinations' : 'packages'} (${window.BVi18n.t('common.sampleData')})`;
+        const hasLiveDb = isDestView
+          ? Array.isArray(this.state.dbDestinations) && this.state.dbDestinations.length > 0
+          : Array.isArray(this.state.dbPackages) && this.state.dbPackages.length > 0;
+        const label = hasLiveDb ? 'Live Catalog + Seed' : window.BVi18n.t('common.sampleData');
+        countEl.textContent = `${items.length} ${isDestView ? 'destinations' : 'packages'} (${label})`;
       }
 
       if (items.length === 0) {
@@ -260,8 +428,9 @@ window.BVDestinationsPage = {
     if (!mount) return;
     const states = window.BV_STATES || [];
     const destCounts = {};
-    (window.BV_DESTINATIONS || []).forEach((d) => {
-      destCounts[d.stateCode] = (destCounts[d.stateCode] || 0) + 1;
+    this.getAllDestinations().forEach((d) => {
+      const code = d.stateCode || this.matchStateCode(d.stateName);
+      if (code) destCounts[code] = (destCounts[code] || 0) + 1;
     });
 
     mount.innerHTML = states.map((s) => `
@@ -285,5 +454,5 @@ window.BVDestinationsPage = {
         document.getElementById('catalogTopAnchor')?.scrollIntoView({ behavior: 'smooth' });
       });
     });
-  }
+  },
 };

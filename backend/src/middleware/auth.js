@@ -16,9 +16,11 @@ export function requireAuth(req, res, next) {
   }
 }
 
-export function requireRole(...roles) {
+export function requireRole(...allowedRoles) {
+  const allowed = allowedRoles.map((r) => String(r).trim().toLowerCase());
   return (req, res, next) => {
-    if (!req.user || !roles.includes(req.user.role)) {
+    const role = String(req.user?.role || "").trim().toLowerCase();
+    if (!allowed.includes(role)) {
       return res.status(403).json({ error: "Forbidden", code: "FORBIDDEN" });
     }
     return next();

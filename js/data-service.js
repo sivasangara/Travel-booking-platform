@@ -1,8 +1,3 @@
-/**
- * Data Service Layer
- * Cleanly separates live API mode from illustrative mock seed catalog adapters.
- * Never presents mock data as live seat availability or a real payment confirmation.
- */
 window.BVDataService = {
   isMock() {
     return window.BV_CONFIG.apiMode !== 'api';
@@ -10,6 +5,42 @@ window.BVDataService = {
 
   async getStates() {
     return window.BV_STATES || [];
+  },
+
+  normalizePackage(raw) {
+    if (!raw) return null;
+    const priceINR = Number(
+      raw.priceINR ?? raw.basePricePerTraveler ?? raw.startingPrice ?? raw.price ?? 0
+    ) || 0;
+    const images = Array.isArray(raw.images) && raw.images.length
+      ? raw.images
+      : (raw.image ? [raw.image] : ['assets/images/rajasthan.jpg']);
+
+    return {
+      ...raw,
+      id: raw.id || String(raw._id || ''),
+      stateName: raw.stateName || raw.destination || raw.state || 'India',
+      region: String(raw.region || 'north').toLowerCase(),
+      category: raw.category || 'heritage',
+      durationDays: Number(raw.durationDays ?? 5),
+      durationNights: Number(raw.durationNights ?? 4),
+      priceINR,
+      basePricePerTraveler: raw.basePricePerTraveler ?? priceINR,
+      images,
+    };
+  },
+
+  async fetchApiPackageById(id) {
+    const baseUrl = window.BV_CONFIG?.apiBaseUrl || '/api';
+    try {
+      const res = await fetch(`${baseUrl}/packages/${encodeURIComponent(id)}`);
+      if (!res.ok) return null;
+      const data = await res.json().catch(() => null);
+      const doc = data?.package || data?.data || data;
+      return doc ? this.normalizePackage(doc) : null;
+    } catch {
+      return null;
+    }
   },
 
   async getDestinations(filters = {}) {
@@ -41,7 +72,9 @@ window.BVDataService = {
 
   async getPackages(filters = {}) {
     if (!this.isMock()) {
-      return window.BVApi.getPackages(filters);
+      const res = await window.BVApi.getPackages(filters);
+      const items = (res?.items || res?.packages || []).map((p) => this.normalizePackage(p));
+      return { ...res, items };
     }
     let list = [...(window.BV_PACKAGES || [])];
 
@@ -95,61 +128,47 @@ window.BVDataService = {
         list.sort((a, b) => (b.popularScore || 0) - (a.popularScore || 0));
     }
 
-    return { items: list, total: list.length, isSampleData: true };
+    return { items: list.map((p) => this.normalizePackage(p)), total: list.length, isSampleData: true };
   },
 
   async getPackageById(id) {
-    if (!this.isMock()) {
-      return window.BVApi.getPackageById(id);
+  const isObjectId = /^[0-9a-fA-F]{24}$/.test(String(id || ''));
+
+  if (isObjectId) {
+    const directPkg = await this.fetchApiPackageById(id);
+    if (directPkg) return directPkg;
+  }
+
+  if (!this.isMock()) {
+    try {
+      const apiPkg = await window.BVApi.getPackageById(id);
+      const normalized = this.normalizePackage(apiPkg?.package || apiPkg?.data || apiPkg);
+      if (normalized && (normalized.title || normalized.priceINR > 0)) {
+        return normalized;
+      }
+    } catch {
+      // Fall through to direct fetch / seed catalog
     }
-    const pkg = (window.BV_PACKAGES || []).find((p) => p.id === id);
-    if (pkg) return { ...pkg, isSampleData: true };
-    // Allow destination IDs to link seamlessly to matching package or synthesize honest preview
-    const byDest = (window.BV_PACKAGES || []).find((p) => p.destinationId === id);
-    if (byDest) return { ...byDest, isSampleData: true };
-    const dest = (window.BV_DESTINATIONS || []).find((d) => d.id === id);
-    if (!dest) return null;
-    return {
-      id: `PREVIEW-${dest.id.toUpperCase()}`,
-      destinationId: dest.id,
-      title: `${dest.name} Curated Experience`,
-      stateCode: dest.stateCode,
-      stateName: dest.stateName,
-      region: dest.region,
-      category: dest.category,
-      type: 'family',
-      durationDays: dest.durationDays,
-      durationNights: Math.max(1, dest.durationDays - 1),
-      priceINR: dest.startingPrice,
-      pricingBasis: 'perPerson',
-      sampleRating: dest.sampleRating,
-      availabilityStatus: 'check_availability',
-      isSampleData: true,
-      images: [dest.image, 'assets/images/rajasthan.jpg', 'assets/images/darjeeling.jpg'],
-      description: `${dest.summary} This illustrative itinerary shell is prepared to sync directly with live backend package inventory for ${dest.name}, ${dest.stateName}.`,
-      accommodation: 'Curated hotel category options retrieved from backend API during live booking.',
-      transportation: 'Private/shared regional transfers configurable once connected to backend.',
-      departureNote: `Best travel season: ${dest.bestSeason}. Live departure dates require backend verification.`,
-      capacityNote: 'Capacity and room allocation verified by live server inventory.',
-      included: ['Illustrative accommodation estimate', 'Breakfast basis', 'Local sightseeing blueprint', 'Regional support contact placeholder'],
-      excluded: ['Airfare/train tickets', 'Monument entry fees', 'Personal expenses & GST'],
-      itinerary: Array.from({ length: dest.durationDays }, (_, idx) => ({
-        day: idx + 1,
-        title: idx === 0 ? `Arrive in ${dest.name}` : idx === dest.durationDays - 1 ? `Departure from ${dest.name}` : `Explore ${dest.name} Highlights (Day ${idx + 1})`,
-        detail: idx === 0
-          ? `Arrive and settle into ${dest.name}, ${dest.stateName}. Enjoy a relaxed local orientation.`
-          : idx === dest.durationDays - 1
-          ? `Morning leisure, local craft shopping, and onward departure transfer.`
-          : `Sample curated sightseeing day covering key cultural, scenic, and heritage landmarks across ${dest.name}.`
-      })),
-      faqs: [
-        { q: 'Is this a confirmed live package?', a: 'No. This preview is generated from the Pan-India seed catalog. Live availability must come from GET /api/packages/:id.' }
-      ]
-    };
-  },
+  }
+
+  if (!isObjectId) {
+    const directPkg = await this.fetchApiPackageById(id);
+    if (directPkg) return directPkg;
+  }
+
+  const pkg = (window.BV_PACKAGES || []).find(
+    (p) => p.id === id || String(p._id) === String(id)
+  );
+  if (pkg) return { ...this.normalizePackage(pkg), isSampleData: true };
+
+  return null;
+}, 
+
 
   calculateEstimateINR(pkg, adults = 2, children = 0, infants = 0) {
-    const unit = pkg ? Number(pkg.priceINR) : 0;
+    const unit = pkg
+      ? Number(pkg.priceINR ?? pkg.basePricePerTraveler ?? pkg.startingPrice ?? 0) || 0
+      : 0;
     const adultSubtotal = unit * Math.max(1, Number(adults) || 1);
     const childSubtotal = Math.round(unit * 0.65) * Math.max(0, Number(children) || 0);
     const infantSubtotal = 0; // Infants complimentary in illustrative calculation
@@ -176,10 +195,8 @@ window.BVDataService = {
     };
   },
 
-  // Preview reservation requests (status is ALWAYS 'pending_backend_confirmation')
   savePreviewRequest(requestRecord) {
     const existing = window.BVStorage.get(window.BV_CONFIG.storageKeys.previewRequests, []);
-    // Strip any sensitive personal contact fields from localStorage — keep only reference summary
     const safeSummary = {
       ref: requestRecord.ref,
       packageId: requestRecord.packageId,
@@ -209,7 +226,7 @@ window.BVDataService = {
       id: `CXL-${Math.random().toString(36).slice(2, 8).toUpperCase()}`,
       bookingRef: entry.bookingRef,
       reason: entry.reason,
-      status: 'cancellation_requested', // Never unilaterally mark as cancelled!
+      status: 'cancellation_requested',
       submittedAt: new Date().toISOString()
     };
     list.unshift(record);

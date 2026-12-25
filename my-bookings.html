@@ -20,13 +20,13 @@
     <section class="page-banner">
       <div class="container">
         <h1 data-i18n="dashboard.allBookings">Booking History</h1>
-        <p>Track reservation requests awaiting backend confirmation, preview vouchers, or initiate cancellation requests.</p>
+        <p>Track your reservations, view travel vouchers, or submit cancellation requests.</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="alert alert-info mb-6">
-          <span>Preview Mode displays only reservation requests submitted in this browser session (status: Pending Verification). Real booking history is loaded from <code>GET /api/bookings</code>.</span>
+        <div id="bookingsSourceNotice" class="alert alert-info mb-6" role="status">
+          <span>Showing your reservation history.</span>
         </div>
         <div id="myBookingsMount"></div>
       </div>

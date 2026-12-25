@@ -1,6 +1,6 @@
 /**
  * Travel Package Details Controller
- * Gallery, Tabs, Itinerary, FAQs, Departure Date Picker, Traveler Counters & Booking Panel.
+ * Gallery, Tabs, Itinerary, FAQs, Departure Date Picker, Traveler Counters, Currency Switcher & Booking Panel.
  */
 window.BVPackagePage = {
   pkg: null,
@@ -8,7 +8,17 @@ window.BVPackagePage = {
     departureDate: '',
     adults: 2,
     children: 0,
-    infants: 0
+    infants: 0,
+    currency: 'INR',
+  },
+
+  // Indicative INR-per-unit FX rates (as of Dec 25, 2026) for display conversion only.
+  currencyConfig: {
+    INR: { symbol: '₹', locale: 'en-IN', inrPerUnit: 1, decimals: 0 },
+    USD: { symbol: '$', locale: 'en-US', inrPerUnit: 92.85915, decimals: 0 },
+    EUR: { symbol: '€', locale: 'de-DE', inrPerUnit: 99.49, decimals: 0 },
+    GBP: { symbol: '£', locale: 'en-GB', inrPerUnit: 118.9279, decimals: 0 },
+    AED: { symbol: 'AED ', locale: 'en-AE', inrPerUnit: 25.27856, decimals: 0 },
   },
 
   async init() {
@@ -18,26 +28,87 @@ window.BVPackagePage = {
     if (!root) return;
 
     const lastSearch = window.BVStorage.get(window.BV_CONFIG.storageKeys.searchPrefs, {});
+    const savedCurrency = String(
+      params.get('currency') || window.BVStorage.get('bv_display_currency', 'INR') || 'INR'
+    ).toUpperCase();
+
     this.bookingState.adults = Math.max(1, Number(params.get('adults') || lastSearch.adults || 2));
     this.bookingState.children = Math.max(0, Number(params.get('children') || lastSearch.children || 0));
     this.bookingState.infants = Math.max(0, Number(params.get('infants') || lastSearch.infants || 0));
     this.bookingState.departureDate = params.get('date') || lastSearch.date || this.defaultFutureDate(14);
+    this.bookingState.currency = this.currencyConfig[savedCurrency] ? savedCurrency : 'INR';
 
     try {
-      const pkg = await window.BVDataService.getPackageById(id);
-      if (!pkg) {
-        root.innerHTML = window.BVComponents.emptyState('Package not found', 'This package ID could not be located in our catalog.', 'Browse All Packages', 'destinations.html');
+      const rawPkg = await window.BVDataService.getPackageById(id);
+      if (!rawPkg) {
+        root.innerHTML = window.BVComponents.emptyState(
+          'Package not found',
+          'This package ID could not be located in our catalog.',
+          'Browse All Packages',
+          'destinations.html'
+        );
         return;
       }
-      this.pkg = pkg;
-      document.title = `${pkg.title} — BharatVoyage`;
-      this.render(root, pkg);
+      this.pkg = this.normalizePackage(rawPkg);
+      document.title = `${this.pkg.title} — BharatVoyage`;
+      this.render(root, this.pkg);
       this.bindInteractions();
       this.updateEstimate();
     } catch {
       root.innerHTML = window.BVComponents.errorState('pkgRetryBtn');
       document.getElementById('pkgRetryBtn')?.addEventListener('click', () => this.init());
     }
+  },
+
+  normalizePackage(raw) {
+    const priceINR = Number(
+      raw.priceINR ?? raw.basePricePerTraveler ?? raw.startingPrice ?? 0
+    ) || 0;
+    const region = String(raw.region || 'north').toLowerCase();
+    const images = Array.isArray(raw.images) && raw.images.length
+      ? raw.images
+      : (raw.image ? [raw.image] : ['assets/images/rajasthan.jpg']);
+
+    return {
+      ...raw,
+      id: raw.id || String(raw._id || ''),
+      title: raw.title || raw.name || 'Travel Package',
+      stateName: raw.stateName || raw.destination || 'India',
+      region,
+      category: raw.category || 'heritage',
+      durationDays: Number(raw.durationDays ?? 5),
+      durationNights: Number(raw.durationNights ?? 4),
+      priceINR,
+      images,
+      description: raw.description || raw.summary || 'Curated itinerary details will be confirmed by our travel desk.',
+      departureNote: raw.departureNote || 'Departures are subject to seasonal routing and operator allocation.',
+      capacityNote: raw.capacityNote || 'Seat counts are verified on the server prior to booking confirmation.',
+      accommodation: raw.accommodation || 'Standard twin-share stays included as per itinerary tier.',
+      transportation: raw.transportation || 'Transfers and intercity routing arranged per schedule.',
+      included: Array.isArray(raw.included) ? raw.included : [],
+      excluded: Array.isArray(raw.excluded) ? raw.excluded : [],
+      itinerary: Array.isArray(raw.itinerary)
+        ? raw.itinerary.map((step, idx) => ({
+            day: step.day ?? idx + 1,
+            title: step.title || `Day ${idx + 1}`,
+            detail: step.detail || step.details || '',
+          }))
+        : [],
+    };
+  },
+
+  formatCurrencyFromINR(inrAmount, currencyCode = this.bookingState.currency) {
+    const cfg = this.currencyConfig[currencyCode] || this.currencyConfig.INR;
+    const numericINR = Number(inrAmount) || 0;
+    if (currencyCode === 'INR' && typeof window.BVUI?.formatINR === 'function') {
+      return window.BVUI.formatINR(numericINR);
+    }
+    const converted = numericINR / cfg.inrPerUnit;
+    const formatted = new Intl.NumberFormat(cfg.locale, {
+      minimumFractionDigits: cfg.decimals,
+      maximumFractionDigits: cfg.decimals,
+    }).format(converted);
+    return `${cfg.symbol}${formatted}`;
   },
 
   defaultFutureDate(daysAhead = 14) {
@@ -51,12 +122,14 @@ window.BVPackagePage = {
     const imgs = pkg.images && pkg.images.length ? pkg.images : ['assets/images/rajasthan.jpg'];
     const saved = window.BVStorage.isSaved(pkg.id);
     const minDate = new Date().toISOString().split('T')[0];
+    const regionLabel = window.BVi18n.t(`regions.${pkg.region}`);
+    const safeRegionLabel = regionLabel && !regionLabel.startsWith('regions.') ? regionLabel : pkg.region;
 
     root.innerHTML = `
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="index.html">${t('nav.home')}</a>
         <span class="breadcrumb-sep">/</span>
-        <a href="destinations.html?region=${pkg.region}">${t(`regions.${pkg.region}`)}</a>
+        <a href="destinations.html?region=${encodeURIComponent(pkg.region)}">${window.BVUI.escapeHTML(safeRegionLabel)}</a>
         <span class="breadcrumb-sep">/</span>
         <span>${window.BVUI.escapeHTML(pkg.title)}</span>
       </nav>
@@ -184,7 +257,7 @@ window.BVPackagePage = {
               <div class="accordion">
                 ${(pkg.faqs && pkg.faqs.length ? pkg.faqs : [
                   { q: 'Are live departure seats confirmed instantly?', a: 'No. In preview mode, all requests are submitted as pending backend verification.' },
-                  { q: 'Are all prices displayed in Indian Rupees?', a: 'Yes, every estimate uses INR (₹) with Indian numeral grouping.' }
+                  { q: 'Can I preview prices in dollars or other currencies?', a: 'Yes, use the currency selector in the booking panel for indicative FX estimates; final checkout settles in INR.' }
                 ]).map((f) => `
                   <div class="accordion-item">
                     <button type="button" class="accordion-trigger">
@@ -200,9 +273,20 @@ window.BVPackagePage = {
         </div>
 
         <aside class="booking-panel" aria-label="Booking Summary Panel">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <label for="pkgCurrencySelect" class="form-label" style="margin:0">Display Currency</label>
+            <select id="pkgCurrencySelect" class="form-control form-control-sm" style="width:auto;min-width:110px">
+              <option value="INR" ${this.bookingState.currency === 'INR' ? 'selected' : ''}>INR (₹)</option>
+              <option value="USD" ${this.bookingState.currency === 'USD' ? 'selected' : ''}>USD ($)</option>
+              <option value="EUR" ${this.bookingState.currency === 'EUR' ? 'selected' : ''}>EUR (€)</option>
+              <option value="GBP" ${this.bookingState.currency === 'GBP' ? 'selected' : ''}>GBP (£)</option>
+              <option value="AED" ${this.bookingState.currency === 'AED' ? 'selected' : ''}>AED</option>
+            </select>
+          </div>
+
           <div class="price-block mb-4">
             <span class="price-label">${t('common.startingFrom')}</span>
-            <span class="price-amount" style="font-size:28px">${window.BVUI.formatINR(pkg.priceINR)}</span>
+            <span class="price-amount" id="pkgUnitPriceDisplay" style="font-size:28px">${this.formatCurrencyFromINR(pkg.priceINR)}</span>
             <span class="price-unit">${t('common.perPerson')} · ${t('common.sampleData')}</span>
           </div>
 
@@ -263,7 +347,7 @@ window.BVPackagePage = {
             </div>
           </div>
 
-          <p class="form-hint mb-4">${t('packageDetail.estimateDisclaimer')}</p>
+          <p class="form-hint mb-4" id="pkgCurrencyHint">${t('packageDetail.estimateDisclaimer')}</p>
 
           <button type="button" class="btn btn-primary btn-lg btn-block" id="pkgProceedBtn">${t('packageDetail.proceedToTravelers')}</button>
         </aside>
@@ -272,6 +356,14 @@ window.BVPackagePage = {
   },
 
   bindInteractions() {
+    // Currency switcher
+    document.getElementById('pkgCurrencySelect')?.addEventListener('change', (e) => {
+      const next = String(e.target.value || 'INR').toUpperCase();
+      this.bookingState.currency = this.currencyConfig[next] ? next : 'INR';
+      window.BVStorage.set('bv_display_currency', this.bookingState.currency);
+      this.updateEstimate();
+    });
+
     // Gallery thumbnails
     document.querySelectorAll('.js-pkg-thumb').forEach((img) => {
       img.addEventListener('click', () => {
@@ -343,26 +435,56 @@ window.BVPackagePage = {
         departureDate: this.bookingState.departureDate,
         adults: this.bookingState.adults,
         children: this.bookingState.children,
-        infants: this.bookingState.infants
+        infants: this.bookingState.infants,
+        displayCurrency: this.bookingState.currency,
       };
       window.BVStorage.setSession('bv_booking_draft', draft);
-      window.location.href = `traveler-details.html?packageId=${encodeURIComponent(this.pkg.id)}`;
+      window.location.href = `traveler-details.html?packageId=${encodeURIComponent(this.pkg.id)}&currency=${encodeURIComponent(this.bookingState.currency)}`;
     });
   },
 
   updateEstimate() {
     if (!this.pkg) return;
-    const est = window.BVDataService.calculateEstimateINR(
+    const currency = this.bookingState.currency;
+    const unitEl = document.getElementById('pkgUnitPriceDisplay');
+    if (unitEl) {
+      unitEl.textContent = this.formatCurrencyFromINR(this.pkg.priceINR, currency);
+    }
+
+    const est = window.BVDataService?.calculateEstimateINR?.(
       this.pkg,
       this.bookingState.adults,
       this.bookingState.children,
       this.bookingState.infants
     );
+
+    const unitINR = Number(this.pkg.priceINR) || 0;
+    const fallbackBase = Math.round(
+      this.bookingState.adults * unitINR + this.bookingState.children * unitINR * 0.65
+    );
+    const baseTotal = est?.baseTotal ?? fallbackBase;
+    const taxAndFees = est
+      ? (est.gst || 0) + (est.serviceFee || 0) - (est.discount || 0)
+      : Math.round(baseTotal * 0.05);
+    const grandTotal = est?.estimatedTotal ?? (baseTotal + taxAndFees);
+
     const baseEl = document.getElementById('pkgEstBase');
     const taxEl = document.getElementById('pkgEstTax');
     const grandEl = document.getElementById('pkgEstGrand');
-    if (baseEl) baseEl.textContent = window.BVUI.formatINR(est.baseTotal);
-    if (taxEl) taxEl.textContent = window.BVUI.formatINR(est.gst + est.serviceFee - est.discount);
-    if (grandEl) grandEl.textContent = window.BVUI.formatINR(est.estimatedTotal);
-  }
+    const hintEl = document.getElementById('pkgCurrencyHint');
+
+    if (baseEl) baseEl.textContent = this.formatCurrencyFromINR(baseTotal, currency);
+    if (taxEl) taxEl.textContent = this.formatCurrencyFromINR(taxAndFees, currency);
+    if (grandEl) grandEl.textContent = this.formatCurrencyFromINR(grandTotal, currency);
+
+    if (hintEl) {
+      const baseDisclaimer = window.BVi18n.t('packageDetail.estimateDisclaimer');
+      if (currency === 'INR') {
+        hintEl.textContent = baseDisclaimer;
+      } else {
+        const rate = this.currencyConfig[currency]?.inrPerUnit || 1;
+        hintEl.textContent = `${baseDisclaimer} Indicative ${currency} rate (1 ${currency} ≈ ₹${rate.toFixed(2)}, Dec 25, 2026); settlement is in INR.`;
+      }
+    }
+  },
 };
