@@ -20,6 +20,7 @@
     <section class="page-banner">
       <div class="container">
         <span class="badge" style="background:rgba(255,255,255,0.18);color:#fff;margin-bottom:8px">RBAC Protected Shell</span>
+        <span class="badge" id="adminRoleBadge" style="background:rgba(255,255,255,0.18);color:#fff;margin-bottom:8px;margin-left:8px">Role: —</span>
         <h1 data-i18n="admin.title">Administration Portal</h1>
         <p>Manage destinations, packages, departures, reservations, and cancellation requests once connected to backend authorization.</p>
       </div>
@@ -27,10 +28,6 @@
 
     <section class="section">
       <div class="container">
-        <div class="alert alert-error mb-6">
-          <span data-i18n="admin.authWarning">Security Notice: This is a frontend interface shell only. Every admin route and action MUST be enforced by backend role-based access control (RBAC). Hiding buttons is not security.</span>
-        </div>
-
         <div class="kpi-grid">
           <div class="kpi-card"><div class="kpi-label">States &amp; UTs</div><div class="kpi-value" id="kpiAdminStates">36</div></div>
           <div class="kpi-card"><div class="kpi-label">Seed Destinations</div><div class="kpi-value" id="kpiAdminDests">0</div></div>
@@ -40,15 +37,130 @@
 
         <div class="tabs-nav">
           <button type="button" class="tab-btn is-active" data-admin-tab="packages">Packages</button>
+          <button type="button" class="tab-btn" data-admin-tab="destinations">Destinations</button>
           <button type="button" class="tab-btn" data-admin-tab="bookings">Reservation Requests</button>
           <button type="button" class="tab-btn" data-admin-tab="cancellations">Cancellation Requests</button>
+          <button type="button" class="tab-btn hidden" data-admin-tab="users" data-admin-role="superuser">Users</button>
         </div>
 
         <div data-admin-panel="packages">
           <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
             <input type="search" id="adminPkgSearch" class="form-control" style="max-width:320px" placeholder="Search packages by title, state, ID..." />
+            <button type="button" id="toggleAddPkgBtn" class="btn btn-primary">+ Add Package</button>
           </div>
+
+          <div id="addPackageCard" class="card hidden mb-6" style="padding:1.5rem">
+            <h3 style="margin-top:0;margin-bottom:1rem">Add New Package</h3>
+            <form id="adminCreatePkgForm" class="grid gap-4" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))">
+              <div class="form-group">
+                <label for="pkgId">Package ID / Slug</label>
+                <input type="text" id="pkgId" class="form-control" placeholder="e.g. kashmir-bliss-6d" required />
+              </div>
+              <div class="form-group">
+                <label for="pkgTitle">Title</label>
+                <input type="text" id="pkgTitle" class="form-control" placeholder="Kashmir Valley Escape" required />
+              </div>
+              <div class="form-group">
+                <label for="pkgState">State / UT</label>
+                <input type="text" id="pkgState" class="form-control" placeholder="Jammu & Kashmir" required />
+              </div>
+              <div class="form-group">
+                <label for="pkgDays">Duration (Days)</label>
+                <input type="number" id="pkgDays" class="form-control" min="1" value="5" required />
+              </div>
+              <div class="form-group">
+                <label for="pkgNights">Duration (Nights)</label>
+                <input type="number" id="pkgNights" class="form-control" min="0" value="4" required />
+              </div>
+              <div class="form-group">
+                <label for="pkgPrice">Price (INR)</label>
+                <input type="number" id="pkgPrice" class="form-control" min="0" step="1" placeholder="24999" required />
+              </div>
+              <div class="form-group" style="grid-column:1 / -1">
+                <label for="pkgImageFile">Package Image (from computer)</label>
+                <input type="file" id="pkgImageFile" class="form-control" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <div class="flex items-center gap-3 mt-2">
+                  <img id="pkgImagePreview" alt="Package preview" class="hidden" style="width:96px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--border-color,#ddd)" />
+                  <button type="button" id="clearPkgImageBtn" class="btn btn-outline btn-sm hidden">Remove Image</button>
+                </div>
+              </div>
+              <div class="form-group" style="grid-column:1 / -1">
+                <label for="pkgSummary">Summary / Description</label>
+                <textarea id="pkgSummary" class="form-control" rows="3" placeholder="Highlights, inclusions, and itinerary overview..."></textarea>
+              </div>
+              <div class="flex gap-3" style="grid-column:1 / -1">
+                <button type="submit" id="adminSavePkgBtn" class="btn btn-primary">Save Package</button>
+                <button type="button" id="cancelAddPkgBtn" class="btn btn-outline">Cancel</button>
+              </div>
+            </form>
+          </div>
+
           <div id="adminPackagesTable"></div>
+        </div>
+
+        <div data-admin-panel="destinations" class="hidden">
+          <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+            <input type="search" id="adminDestSearch" class="form-control" style="max-width:320px" placeholder="Search destinations by name, state, region..." />
+            <button type="button" id="toggleAddDestBtn" class="btn btn-primary">+ Add Destination</button>
+          </div>
+
+          <div id="addDestCard" class="card hidden mb-6" style="padding:1.5rem">
+            <h3 style="margin-top:0;margin-bottom:1rem">Add New Destination</h3>
+            <form id="adminCreateDestForm" class="grid gap-4" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))">
+              <div class="form-group">
+                <label for="destId">Destination ID / Slug</label>
+                <input type="text" id="destId" class="form-control" placeholder="e.g. pangong-ladakh" required />
+              </div>
+              <div class="form-group">
+                <label for="destName">Destination Name</label>
+                <input type="text" id="destName" class="form-control" placeholder="Pangong Tso" required />
+              </div>
+              <div class="form-group">
+                <label for="destState">State / UT</label>
+                <input type="text" id="destState" class="form-control" placeholder="Ladakh" required />
+              </div>
+              <div class="form-group">
+                <label for="destRegion">Region</label>
+                <select id="destRegion" class="form-control">
+                  <option value="North">North</option>
+                  <option value="South">South</option>
+                  <option value="East">East</option>
+                  <option value="West">West</option>
+                  <option value="Central">Central</option>
+                  <option value="Northeast">Northeast</option>
+                  <option value="Union Territory">Union Territory</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="destCategory">Category</label>
+                <select id="destCategory" class="form-control">
+                  <option value="heritage">Heritage</option>
+                  <option value="honeymoon">Honeymoon &amp; Coast</option>
+                  <option value="hill-station">Hill Station</option>
+                  <option value="spiritual">Spiritual</option>
+                  <option value="adventure">Adventure</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column:1 / -1">
+                <label for="destImageFile">Destination Image (from computer)</label>
+                <input type="file" id="destImageFile" class="form-control" accept="image/png,image/jpeg,image/webp,image/gif" />
+                <div class="flex items-center gap-3 mt-2">
+                  <img id="destImagePreview" alt="Destination preview" class="hidden" style="width:96px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--border-color,#ddd)" />
+                  <button type="button" id="clearDestImageBtn" class="btn btn-outline btn-sm hidden">Remove Image</button>
+                </div>
+              </div>
+              <div class="form-group" style="grid-column:1 / -1">
+                <label for="destSummary">Summary / Highlights</label>
+                <textarea id="destSummary" class="form-control" rows="3" placeholder="Key landmarks, best season, and travel notes..."></textarea>
+              </div>
+              <div class="flex gap-3" style="grid-column:1 / -1">
+                <button type="submit" id="adminSaveDestBtn" class="btn btn-primary">Save Destination</button>
+                <button type="button" id="cancelAddDestBtn" class="btn btn-outline">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="adminDestinationsTable"></div>
         </div>
 
         <div data-admin-panel="bookings" class="hidden">
@@ -57,6 +169,10 @@
 
         <div data-admin-panel="cancellations" class="hidden">
           <div id="adminCancelsTable"></div>
+        </div>
+
+        <div data-admin-panel="users" data-admin-role="superuser" class="hidden">
+          <div id="adminUsersTable"></div>
         </div>
       </div>
     </section>

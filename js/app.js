@@ -12,16 +12,16 @@ window.BVApp = {
     window.BVNavigation.init();
 
     const pageId = document.body.getAttribute('data-page');
-    this.routePage(pageId);
+    await this.routePage(pageId);
 
     // Re-render shared chrome and translated dynamic views on language switch (without duplicating form listeners)
-    window.addEventListener('bv:lang-changed', () => {
+    window.addEventListener('bv:lang-changed', async () => {
       window.BVComponents.renderHeader();
       window.BVComponents.renderFooter();
       window.BVNavigation.init();
       window.BVi18n.applyTranslations();
       if (pageId === 'home') {
-        this.renderHomeGrids();
+        await this.renderHomeGrids();
       } else if (pageId === 'destinations') {
         window.BVDestinationsPage.populateSelects();
         window.BVDestinationsPage.renderStatesDirectory();
@@ -45,10 +45,10 @@ window.BVApp = {
     });
   },
 
-  routePage(pageId) {
+  async routePage(pageId) {
     switch (pageId) {
       case 'home':
-        this.initHomePage();
+        await this.initHomePage();
         break;
       case 'destinations':
         window.BVDestinationsPage.init();
@@ -100,10 +100,9 @@ window.BVApp = {
     }
   },
 
-  initHomePage() {
+  async initHomePage() {
     const t = (k) => window.BVi18n.t(k);
 
-    // Date defaults & validation
     const dateInput = document.getElementById('heroDate');
     const returnInput = document.getElementById('heroReturnDate');
     const today = new Date().toISOString().split('T')[0];
@@ -125,7 +124,6 @@ window.BVApp = {
       }
     });
 
-    // Traveler popover
     const travBtn = document.getElementById('heroTravelerTrigger');
     const travPop = document.getElementById('heroTravelerPopover');
     const updateTravLabel = () => {
@@ -166,7 +164,6 @@ window.BVApp = {
 
     window.BVNavigation.wireSearchAutocomplete('heroSearchInput', 'heroSuggestList');
 
-    // Hero search form submit
     document.getElementById('heroSearchForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = document.getElementById('heroSearchInput')?.value.trim() || '';
@@ -187,29 +184,56 @@ window.BVApp = {
       window.location.href = `destinations.html?${params.toString()}`;
     });
 
-    // Render dynamic homepage sections
-    this.renderHomeGrids();
+    await this.renderHomeGrids();
 
-    // Home Newsletter inline form
-    document.getElementById('homeNewsletterForm')?.addEventListener('submit', (e) => {
+    document.getElementById('homeNewsletterForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const inp = document.getElementById('homeNewsletterEmail');
-      if (!inp || !window.BVValidate.isEmail(inp.value)) {
+      const email = inp?.value.trim() || '';
+      if (!email || !window.BVValidate.isEmail(email)) {
         window.BVUI.toast(t('validation.email'), 'error');
         return;
       }
+
+      if (!window.BVDataService?.isMock?.() && window.BV_CONFIG?.endpoints?.newsletter) {
+        try {
+          await window.BVApi.subscribeNewsletter(email);
+          inp.value = '';
+          window.BVUI.toast(t('home.newsletterSuccess'), 'success');
+        } catch (err) {
+          window.BVUI.toast(err.message || 'Could not subscribe right now.', 'error');
+        }
+        return;
+      }
+
       inp.value = '';
       window.BVUI.toast(t('home.newsletterSuccess'), 'success');
     });
   },
 
-  renderHomeGrids() {
+  async renderHomeGrids() {
     const t = (k) => window.BVi18n.t(k);
+
+    let destinations = window.BV_DESTINATIONS || [];
+    let packages = window.BV_PACKAGES || [];
+
+    if (!window.BVDataService?.isMock?.()) {
+      try {
+        const [destRes, pkgRes] = await Promise.all([
+          window.BVDataService.getDestinations({ limit: 100 }),
+          window.BVDataService.getPackages({ limit: 100 })
+        ]);
+        destinations = destRes?.items || destRes?.data || destinations;
+        packages = pkgRes?.items || pkgRes?.data || packages;
+      } catch (err) {
+        window.BVUI?.toast?.(err.message || 'Failed to load homepage catalog.', 'error');
+      }
+    }
 
     const regMount = document.getElementById('homeRegionsGrid');
     if (regMount) {
       regMount.innerHTML = window.BV_CONFIG.regions.map((r) => {
-        const count = (window.BV_DESTINATIONS || []).filter((d) => d.region === r.id).length;
+        const count = destinations.filter((d) => d.region === r.id).length;
         return `
           <a href="destinations.html?region=${r.id}" class="region-tile">
             <span class="region-tile-icon">${window.BVUI.icons[r.icon] || window.BVUI.icons.compass}</span>
@@ -222,19 +246,19 @@ window.BVApp = {
 
     const popMount = document.getElementById('homePopularGrid');
     if (popMount) {
-      const pop = (window.BV_DESTINATIONS || []).filter((d) => d.popular).slice(0, 6);
+      const pop = destinations.filter((d) => d.popular).slice(0, 6);
       popMount.innerHTML = pop.map((d) => window.BVComponents.destinationCard(d)).join('');
     }
 
     const featMount = document.getElementById('homeFeaturedGrid');
     if (featMount) {
-      const feat = (window.BV_PACKAGES || []).filter((p) => p.featured).slice(0, 6);
+      const feat = packages.filter((p) => p.featured).slice(0, 6);
       featMount.innerHTML = feat.map((p) => window.BVComponents.packageCard(p)).join('');
     }
 
     const trendMount = document.getElementById('homeTrendingGrid');
     if (trendMount) {
-      const trend = (window.BV_DESTINATIONS || []).filter((d) => d.trending).slice(0, 4);
+      const trend = destinations.filter((d) => d.trending).slice(0, 4);
       trendMount.innerHTML = trend.map((d) => window.BVComponents.destinationCard(d)).join('');
     }
   },
@@ -245,8 +269,9 @@ window.BVApp = {
     const render = async (cat = 'all') => {
       if (!mount) return;
       const res = await window.BVDataService.getPackages({ category: cat });
-      mount.innerHTML = res.items.length
-        ? res.items.map((p) => window.BVComponents.packageCard(p)).join('')
+      const items = res?.items || res?.data || [];
+      mount.innerHTML = items.length
+        ? items.map((p) => window.BVComponents.packageCard(p)).join('')
         : window.BVComponents.emptyState('No packages in this experience yet', 'Try another travel category.');
     };
     chips.forEach((chip) => {
@@ -260,7 +285,7 @@ window.BVApp = {
 
   initContactPage() {
     const form = document.getElementById('contactForm');
-    form?.addEventListener('submit', (e) => {
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       window.BVValidate.clearFormErrors(form);
       const name = document.getElementById('cntName');
@@ -271,6 +296,25 @@ window.BVApp = {
       if (!window.BVValidate.isEmail(email.value)) { window.BVValidate.setFieldError(email, window.BVi18n.t('validation.email')); ok = false; }
       if (!msg.value.trim() || msg.value.trim().length < 10) { window.BVValidate.setFieldError(msg, 'Please write at least 10 characters.'); ok = false; }
       if (!ok) return;
+
+      if (!window.BVDataService?.isMock?.() && window.BV_CONFIG?.endpoints?.contact) {
+        try {
+          await window.BVApi.request(window.BV_CONFIG.endpoints.contact, {
+            method: 'POST',
+            body: JSON.stringify({
+              name: name.value.trim(),
+              email: email.value.trim(),
+              message: msg.value.trim()
+            })
+          });
+          form.reset();
+          window.BVUI.toast('Inquiry sent successfully.', 'success');
+        } catch (err) {
+          window.BVUI.toast(err.message || 'Could not send inquiry.', 'error');
+        }
+        return;
+      }
+
       form.reset();
       window.BVUI.toast('Inquiry captured in preview mode (backend email endpoint ready).', 'success');
     });

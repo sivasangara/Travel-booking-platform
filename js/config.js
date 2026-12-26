@@ -5,10 +5,8 @@
  */
 window.BV_CONFIG = {
   brandName: 'BharatVoyage',
-  // Set mode to 'api' when connecting to a live backend server.
-  // 'mock' clearly displays preview notices and never claims live inventory or confirmed bookings.
-  apiMode: 'mock',
-  apiBaseUrl: '/api',
+  apiMode: 'api',
+  apiBaseUrl: 'http://localhost:5000/api',
   endpoints: {
     destinations: '/destinations',
     packages: '/packages',
@@ -31,9 +29,9 @@ window.BV_CONFIG = {
     language: 'bv_lang_pref',
     savedIds: 'bv_saved_trip_ids',
     searchPrefs: 'bv_last_search',
-    previewRequests: 'bv_preview_requests',
-    previewCancellations: 'bv_preview_cancellations',
-    previewUser: 'bv_preview_session'
+    bookingRequests: 'bv_booking_requests',
+    cancellations: 'bv_cancellations',
+    authUser: 'bv_auth_user'
   },
   // All 22 Scheduled Indian Languages + English
   languages: [

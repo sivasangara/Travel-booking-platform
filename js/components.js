@@ -15,7 +15,11 @@ window.BVComponents = {
     const page = this.getCurrentPage();
     const savedCount = window.BVStorage.getSavedIds().length;
     const langMeta = window.BVi18n.getLangMeta(window.BVi18n.currentLang);
-    const sessionUser = window.BVStorage.get(window.BV_CONFIG.storageKeys.previewUser, null);
+    const userKey =
+      window.BVAuth?.getUserStorageKey?.() ||
+      window.BV_CONFIG?.storageKeys?.authUser ||
+      'bv_auth_user';
+    const sessionUser = window.BVStorage.get(userKey, null);
 
     const navItems = [
       { href: 'index.html', key: 'nav.home', match: ['index.html', ''] },
@@ -40,7 +44,7 @@ window.BVComponents = {
         <div class="dropdown-panel" id="bvProfileDropdown" role="menu">
           <div class="dropdown-header">
             <strong style="font-size:13px">${window.BVUI.escapeHTML(sessionUser.name || 'Guest')}</strong>
-            <div style="font-size:11px;color:#697386">Preview Session</div>
+            <div style="font-size:11px;color:#697386">Live Session</div>
           </div>
           <a href="dashboard.html" class="dropdown-item" role="menuitem" data-i18n="nav.dashboard">${t('nav.dashboard')}</a>
           <a href="my-bookings.html" class="dropdown-item" role="menuitem" data-i18n="nav.myBookings">${t('nav.myBookings')}</a>
@@ -58,15 +62,6 @@ window.BVComponents = {
 
     mount.innerHTML = `
       <a href="#main-content" class="skip-link" data-i18n="nav.skip">${t('nav.skip')}</a>
-      <div class="env-notice-bar">
-        <div class="container env-notice-inner">
-          <span class="env-notice-badge">
-            <span class="env-notice-dot"></span>
-            <span data-i18n="env.badge">${t('env.badge')}</span>
-          </span>
-          <span data-i18n="env.notice">${t('env.notice')}</span>
-        </div>
-      </div>
       <header class="site-header" id="siteHeader">
         <div class="container header-inner">
           <a href="index.html" class="brand-logo" aria-label="BharatVoyage Home">
